@@ -1,0 +1,1 @@
+Icons: Fluent Emoji (flat), Microsoft Corporation, MIT License. https://github.com/microsoft/fluentui-emoji

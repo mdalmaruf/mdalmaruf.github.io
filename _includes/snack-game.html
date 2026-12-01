@@ -1,0 +1,189 @@
+<section class="snack" id="snack-game" aria-label="Lab Life mini game">
+  <div class="snack__head">
+    <h2>Take a 30-second break</h2>
+    <button type="button" class="snack__sound" aria-pressed="true" title="Sound on or off"><img src="/images/game/speaker-high-volume.svg" alt="Sound on"></button>
+  </div>
+  <div class="snack__stage">
+    <canvas class="snack__canvas" width="800" height="400"></canvas>
+    <div class="snack__overlay" data-screen="start">
+      <img class="snack__big" src="/images/game/technologist.svg" alt="">
+      <h3>Lab Life</h3>
+      <p>Catch coffee, green builds and accepted papers.<br>Dodge bugs, merge conflicts and Reviewer 2.<br><span class="snack__hint">Move with your mouse, finger or arrow keys.</span></p>
+      <div class="snack__legend">
+        <span><img src="/images/game/hot-beverage.svg" alt="">coffee +1</span><span><img src="/images/game/check-mark-button.svg" alt="">green build +2</span><span><img src="/images/game/page-facing-up.svg" alt="">paper +3</span><span><img src="/images/game/money-bag.svg" alt="">grant +5</span>
+        <span class="bad"><img src="/images/game/lady-beetle.svg" alt="">prod bug −2</span><span class="bad"><img src="/images/game/bomb.svg" alt="">merge conflict −3</span>
+      </div>
+      <button type="button" class="snack__play">Play</button>
+      <p class="snack__best"></p>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var root = document.getElementById('snack-game'); if (!root) return;
+  var cv = root.querySelector('canvas'), ctx = cv.getContext('2d');
+  var overlay = root.querySelector('.snack__overlay'), playBtn = root.querySelector('.snack__play');
+  var soundBtn = root.querySelector('.snack__sound'), bestEl = root.querySelector('.snack__best');
+  var base = '/images/game/';
+  var GOOD = [
+    ['hot-beverage', 1, ['Coffee: +100% productivity', 'Espresso-driven development', 'Third cup. Still debugging.']],
+    ['pizza', 1, ['Free pizza at the seminar!', 'Lunch is on the department!']],
+    ['robot', 1, ['The AI wrote the boilerplate!', 'Copilot nailed it!', 'Prompt engineered!']],
+    ['light-bulb', 2, ['Eureka at 3 a.m.!', 'Idea for the next paper!']],
+    ['check-mark-button', 2, ['All tests green!', 'CI passed on the first try!', 'LGTM, merged!']],
+    ['rocket', 2, ['Deployed on Friday... and it worked!', 'Shipped it!']],
+    ['page-facing-up', 3, ['Paper accepted!', 'Camera-ready!', 'Accepted, minor revision!']],
+    ['graduation-cap', 3, ['Your student defended!', 'Hooded!']],
+    ['money-bag', 5, ['GRANT FUNDED!', 'Budget approved!', 'GPUs for everyone!']]
+  ];
+  var BAD = [
+    ['lady-beetle', -2, ['Bug in production!', 'Works on my machine...', 'Off-by-one error!']],
+    ['alarm-clock', -2, ['Deadline moved... earlier', 'Submission closes in 5 min!']],
+    ['face-with-monocle', -2, ['Reviewer 2: "Major revision"', 'Reviewer 2 has concerns.']],
+    ['fire', -1, ['Server on fire!', 'GPU out of memory!']],
+    ['bomb', -3, ['MERGE CONFLICT!', 'git push --force. Oops.']]
+  ];
+  var RANKS = [
+    [0, 'sleeping-face', 'Still Compiling...', 'Have you tried turning it off and on again?'],
+    [6, 'snail', 'Junior Intern', 'Ships code. Mostly to the wrong branch.'],
+    [14, 'turtle', 'Grad Student', 'Fuelled by coffee, pizza and hope.'],
+    [24, 'rabbit-face', 'Senior Engineer', 'Your pull requests merge on the first try.'],
+    [36, 'rocket', 'Tenured Professor', 'Grants practically write themselves.'],
+    [50, 'crown', '10x AI Engineer', 'Even the LLM asks you for help.']
+  ];
+  var FACES = ['smiling-face-with-sunglasses', 'face-with-tears-of-joy', 'grimacing-face', 'astonished-face', 'star-struck', 'zany-face', 'partying-face', 'laptop'];
+  var img = {}, need = 0, loaded = 0;
+  function load(n) { if (img[n]) return; need++; var i = new Image(); i.onload = i.onerror = function () { loaded++; }; i.src = base + n + '.svg'; img[n] = i; }
+  GOOD.concat(BAD).forEach(function (g) { load(g[0]); }); FACES.forEach(load); RANKS.forEach(function (r) { load(r[1]); });
+
+  var best = 0; try { best = +localStorage.getItem('labLifeBest') || 0; } catch (e) {}
+  function showBest() { bestEl.textContent = best ? 'Your best: ' + best : ''; } showBest();
+
+  // ---- sound (tiny synth, only after the player presses Play) ----
+  var ac = null, soundOn = true;
+  function tone(f, t, d, type, vol) {
+    if (!soundOn || !ac) return;
+    var o = ac.createOscillator(), g = ac.createGain(), s = ac.currentTime + (t || 0);
+    o.type = type || 'square'; o.frequency.setValueAtTime(f, s);
+    g.gain.setValueAtTime(vol || 0.05, s); g.gain.exponentialRampToValueAtTime(0.0001, s + (d || 0.12));
+    o.connect(g); g.connect(ac.destination); o.start(s); o.stop(s + (d || 0.12) + 0.02);
+  }
+  var sfx = {
+    good: function () { tone(660, 0, .08); tone(990, .06, .1); },
+    big: function () { [523, 659, 784, 1047].forEach(function (f, i) { tone(f, i * .06, .12); }); },
+    bad: function () { tone(180, 0, .22, 'sawtooth', .06); tone(120, .1, .25, 'sawtooth', .05); },
+    combo: function () { [784, 988, 1175, 1568].forEach(function (f, i) { tone(f, i * .05, .1, 'triangle', .06); }); },
+    end: function () { [523, 587, 659, 784, 659, 784, 1047].forEach(function (f, i) { tone(f, i * .12, .16, 'triangle', .06); }); }
+  };
+  soundBtn.addEventListener('click', function () {
+    soundOn = !soundOn; soundBtn.setAttribute('aria-pressed', soundOn);
+    soundBtn.querySelector('img').src = base + (soundOn ? 'speaker-high-volume' : 'muted-speaker') + '.svg';
+  });
+
+  // ---- game state ----
+  var W = 800, H = 400, S;
+  function resize() {
+    var w = cv.parentNode.clientWidth || 800; var narrow = w < 620; W = narrow ? 420 : 800; H = Math.round(W * (narrow ? 1.2 : 0.5));
+    cv.width = W; cv.height = H;
+  }
+  resize(); window.addEventListener('resize', resize);
+  function reset() {
+    S = { t: 0, left: 30, score: 0, items: [], pops: [], conf: [], px: W / 2, tx: W / 2, streak: 0, mult: 1, multT: 0, face: 0, faceT: 0, shake: 0, spawn: 0, run: true, last: performance.now() };
+  }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function spawn() {
+    var bad = Math.random() < 0.26 + S.t * 0.004, g;
+    if (bad) g = pick(BAD); else g = Math.random() < 0.045 ? GOOD[8] : pick(GOOD.slice(0, 8));
+    S.items.push({ n: g[0], v: g[1], msg: g[2], x: 40 + Math.random() * (W - 80), y: -40, vy: 120 + Math.random() * 60 + S.t * 6, r: (Math.random() - .5) * 2, a: 0 });
+  }
+  function pop(x, y, text, col) { ctx.font = '700 18px Inter, system-ui, sans-serif'; var hw = ctx.measureText(text).width / 2 + 8; S.pops.push({ x: Math.max(hw, Math.min(W - hw, x)), y: y, text: text, col: col, life: 1.4 }); }
+  function confetti(x, y, n) { for (var i = 0; i < n; i++) S.conf.push({ x: x, y: y, vx: (Math.random() - .5) * 420, vy: -Math.random() * 380 - 80, c: pick(['#f59e0b', '#ef4444', '#10b981', '#3b82f6', '#a855f7', '#ec4899']), life: 1.4 }); }
+  function setFace(i, d) { S.face = i; S.faceT = d; }
+
+  function step(now) {
+    if (!S || !S.run) return;
+    var dt = Math.min(0.05, (now - S.last) / 1000); S.last = now;
+    if (!document.hidden) {
+      S.t += dt; S.left = Math.max(0, 30 - S.t);
+      S.spawn -= dt; if (S.spawn <= 0) { spawn(); S.spawn = Math.max(0.32, 0.85 - S.t * 0.017); }
+      S.px += (S.tx - S.px) * Math.min(1, dt * 14);
+      var bx = S.px, by = H - 46;
+      for (var i = S.items.length - 1; i >= 0; i--) {
+        var it = S.items[i]; it.y += it.vy * dt; it.a += it.r * dt;
+        if (it.y > by - 30 && it.y < by + 10 && Math.abs(it.x - bx) < 58) {
+          S.items.splice(i, 1);
+          if (it.v > 0) {
+            S.streak++; var pts = it.v * S.mult; S.score += pts;
+            pop(it.x, by - 100, '+' + pts + '  ' + pick(it.msg), '#047857');
+            if (it.v >= 3) { sfx.big(); confetti(it.x, by - 20, 26); setFace(6, .9); } else { sfx.good(); setFace(1, .5); }
+            if (S.streak % 6 === 0) { S.mult = 2; S.multT = 6; sfx.combo(); confetti(bx, by - 40, 40); pop(W / 2, H / 2, pick(['COMBO! In the zone!', 'COMBO! Flow state!', 'COMBO! 10x mode!']) + ' x2', '#7c3aed'); setFace(4, 1.2); }
+          } else {
+            S.streak = 0; S.mult = 1; S.multT = 0; S.score = Math.max(0, S.score + it.v);
+            pop(it.x, by - 100, it.v + '  ' + pick(it.msg), '#b91c1c'); sfx.bad(); setFace(it.n === 'bomb' ? 3 : 2, .8);
+            S.shake = it.n === 'bomb' ? .45 : .2;
+          }
+        } else if (it.y > H + 40) { S.items.splice(i, 1); }
+      }
+      if (S.multT > 0) { S.multT -= dt; if (S.multT <= 0) S.mult = 1; }
+      if (S.faceT > 0) { S.faceT -= dt; if (S.faceT <= 0) S.face = S.mult > 1 ? 5 : 0; }
+      S.pops.forEach(function (p) { p.life -= dt; p.y -= 40 * dt; }); S.pops = S.pops.filter(function (p) { return p.life > 0; });
+      S.conf.forEach(function (c) { c.life -= dt; c.vy += 700 * dt; c.x += c.vx * dt; c.y += c.vy * dt; }); S.conf = S.conf.filter(function (c) { return c.life > 0; });
+      if (S.shake > 0) S.shake -= dt;
+      if (S.left <= 0) return finish();
+    } else { S.last = now; }
+    draw(); requestAnimationFrame(step);
+  }
+
+  function draw() {
+    ctx.save();
+    if (S.shake > 0 && !matchMedia('(prefers-reduced-motion: reduce)').matches) ctx.translate((Math.random() - .5) * 14 * S.shake / .45, (Math.random() - .5) * 10 * S.shake / .45);
+    var g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#e0f2fe'); g.addColorStop(1, '#fef3c7');
+    ctx.fillStyle = g; ctx.fillRect(-20, -20, W + 40, H + 40);
+    ctx.fillStyle = 'rgba(255,255,255,.7)';
+    [[120, 60, 1], [520, 40, 1.3], [700, 110, .8]].forEach(function (c) { var x = (c[0] + S.t * 12 * c[2]) % (W + 160) - 80; ctx.beginPath(); ctx.arc(x, c[1], 22 * c[2], 0, 7); ctx.arc(x + 26 * c[2], c[1] - 10 * c[2], 26 * c[2], 0, 7); ctx.arc(x + 54 * c[2], c[1], 20 * c[2], 0, 7); ctx.fill(); });
+    ctx.fillStyle = '#86efac'; ctx.fillRect(-20, H - 18, W + 40, 40);
+    S.items.forEach(function (it) { var im = img[it.n]; ctx.save(); ctx.translate(it.x, it.y); ctx.rotate(it.a); if (im.complete) ctx.drawImage(im, -26, -26, 52, 52); ctx.restore(); });
+    var bx = S.px, by = H - 46;
+    if (img.laptop.complete) ctx.drawImage(img.laptop, bx - 50, by - 24, 100, 100);
+    var f = img[FACES[S.face]]; if (f.complete) ctx.drawImage(f, bx - 26, by - 74, 52, 52);
+    S.conf.forEach(function (c) { ctx.globalAlpha = Math.max(0, c.life / 1.4); ctx.fillStyle = c.c; ctx.fillRect(c.x, c.y, 7, 11); }); ctx.globalAlpha = 1;
+    ctx.textAlign = 'center'; ctx.font = '700 18px Inter, system-ui, sans-serif';
+    S.pops.forEach(function (p) { ctx.globalAlpha = Math.min(1, p.life * 1.5); ctx.lineWidth = 4; ctx.strokeStyle = '#fff'; ctx.strokeText(p.text, p.x, p.y); ctx.fillStyle = p.col; ctx.fillText(p.text, p.x, p.y); }); ctx.globalAlpha = 1;
+    ctx.restore();
+    // HUD
+    ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(12, 12, 170, 40, 10) : ctx.rect(12, 12, 170, 40); ctx.fill();
+    ctx.fillStyle = '#1f2a37'; ctx.textAlign = 'left'; ctx.font = '700 20px Inter, system-ui, sans-serif'; ctx.fillText('Score ' + S.score + (S.mult > 1 ? '  x2' : ''), 26, 39);
+    var bw = Math.min(200, W * 0.3); ctx.fillStyle = 'rgba(31,42,55,.15)'; ctx.fillRect(W - bw - 22, 26, bw, 12); ctx.fillStyle = S.left < 6 ? '#ef4444' : '#10b981'; ctx.fillRect(W - bw - 22, 26, bw * S.left / 30, 12);
+    ctx.fillStyle = '#1f2a37'; ctx.font = '600 14px Inter, system-ui, sans-serif'; ctx.textAlign = 'right'; ctx.fillText(Math.ceil(S.left) + 's', W - bw - 28, 37);
+  }
+
+  function finish() {
+    S.run = false; sfx.end(); draw();
+    var r = RANKS[0]; RANKS.forEach(function (x) { if (S.score >= x[0]) r = x; });
+    var newBest = S.score > best; if (newBest) { best = S.score; try { localStorage.setItem('labLifeBest', best); } catch (e) {} }
+    overlay.innerHTML = '<img class="snack__big" src="' + base + r[1] + '.svg" alt=""><h3>' + r[2] + '</h3><p class="snack__score">' + S.score + ' points' + (newBest ? ' · new best!' : '') + '</p><p>' + r[3] + '</p><button type="button" class="snack__play">Play again</button><p class="snack__best">Your best: ' + best + '</p>';
+    overlay.hidden = false; overlay.querySelector('.snack__play').addEventListener('click', start);
+    if (newBest) { S.run = false; }
+  }
+
+  function start() {
+    if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
+    if (ac && ac.state === 'suspended') ac.resume();
+    overlay.hidden = true; reset(); tone(523, 0, .1); tone(784, .1, .14);
+    requestAnimationFrame(step);
+  }
+  playBtn.addEventListener('click', start);
+  reset(); S.run = false; setTimeout(function () { draw(); }, 400); setTimeout(function () { draw(); }, 1500);
+
+  function setTarget(clientX) { if (!S || !S.run) return; var r = cv.getBoundingClientRect(); S.tx = Math.max(40, Math.min(W - 40, (clientX - r.left) * W / r.width)); }
+  cv.addEventListener('mousemove', function (e) { setTarget(e.clientX); });
+  cv.addEventListener('touchmove', function (e) { setTarget(e.touches[0].clientX); e.preventDefault(); }, { passive: false });
+  cv.addEventListener('touchstart', function (e) { setTarget(e.touches[0].clientX); }, { passive: true });
+  document.addEventListener('keydown', function (e) {
+    if (!S || !S.run) return;
+    if (e.key === 'ArrowLeft' || e.key === 'a') { S.tx = Math.max(40, S.tx - 70); e.preventDefault(); }
+    if (e.key === 'ArrowRight' || e.key === 'd') { S.tx = Math.min(W - 40, S.tx + 70); e.preventDefault(); }
+  });
+})();
+</script>
