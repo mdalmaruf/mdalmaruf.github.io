@@ -1,0 +1,93 @@
+<div class="sq" id="sq" aria-live="polite">
+  <div class="sq__bubble" id="sq-bubble">Hi! Click anywhere on the page and I'll come over.</div>
+  <div class="sq__body" id="sq-body">
+    <img class="sq__prop" id="sq-prop" alt="" hidden>
+    <img class="sq__img" src="/images/game/chipmunk.svg" alt="A friendly squirrel">
+  </div>
+  <button type="button" class="sq__close" id="sq-close" aria-label="Send the squirrel home">×</button>
+</div>
+<div class="sq__count" id="sq-count" hidden><img src="/images/game/chestnut.svg" alt=""> <span>0</span></div>
+
+<script>
+(function () {
+  var sq = document.getElementById('sq'); if (!sq) return;
+  try { if (sessionStorage.getItem('sqHome') === '1') { sq.remove(); return; } } catch (e) {}
+  var body = document.getElementById('sq-body'), bubble = document.getElementById('sq-bubble'), prop = document.getElementById('sq-prop');
+  var counter = document.getElementById('sq-count'), countEl = counter.querySelector('span');
+  var G = '/images/game/', x = 24, y = window.innerHeight - 110, busy = false, clicks = [], total = 0, nuts = 0, asleep = false, bubbleT;
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function place(nx, ny, dur) {
+    sq.style.transition = 'left ' + dur + 'ms ease-in-out, top ' + dur + 'ms ease-in-out';
+    sq.style.left = nx + 'px'; sq.style.top = ny + 'px'; x = nx; y = ny;
+  }
+  place(x, y, 0);
+  function say(t, ms) { clearTimeout(bubbleT); bubble.textContent = t; bubble.classList.add('is-on'); bubbleT = setTimeout(function () { bubble.classList.remove('is-on'); }, ms || 2600); }
+  function showProp(n, cls) { prop.src = G + n + '.svg'; prop.className = 'sq__prop ' + (cls || ''); prop.hidden = false; }
+  function hideProp() { prop.hidden = true; }
+  function anim(cls, ms) { if (still) return; body.classList.remove('do-flip', 'do-spin', 'do-dance', 'do-shake', 'do-jump'); void body.offsetWidth; body.classList.add(cls); setTimeout(function () { body.classList.remove(cls); }, ms); }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  var ac = null;
+  function chirp(hi) {
+    try { if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
+    var o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
+    o.type = 'triangle'; o.frequency.setValueAtTime(hi ? 1400 : 900, t); o.frequency.exponentialRampToValueAtTime(hi ? 2200 : 1500, t + .08);
+    g.gain.setValueAtTime(.035, t); g.gain.exponentialRampToValueAtTime(.0001, t + .12); o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + .14);
+  }
+  function dropNut(px, py) {
+    var n = document.createElement('img'); n.src = G + 'chestnut.svg'; n.className = 'sq__nut'; n.alt = '';
+    n.style.left = (px - 12) + 'px'; n.style.top = (py - 12) + 'px'; document.body.appendChild(n);
+    n.addEventListener('click', function (e) { e.stopPropagation(); n.remove(); nuts++; counter.hidden = false; countEl.textContent = nuts; chirp(true);
+      say(pick(['Hey, that was my snack!', 'Finders keepers? Fine.', 'You owe me ' + nuts + ' nut' + (nuts > 1 ? 's' : '') + '.'])); });
+    setTimeout(function () { n.classList.add('is-gone'); setTimeout(function () { n.remove(); }, 600); }, 9000);
+  }
+  var ACTS = [
+    function () { anim('do-flip', 700); say(pick(['Backflip! No CI pipeline needed.', 'Did you see that? 10/10 landing.'])); },
+    function () { showProp('sunglasses', 'on-face'); say(pick(['Too cool for code review.', 'I only deploy in sunglasses.'])); setTimeout(hideProp, 2600); },
+    function () { showProp('musical-notes', 'above'); anim('do-dance', 1600); say(pick(['Deploy dance!', 'Tests passed. Dance time!'])); setTimeout(hideProp, 1700); },
+    function () { showProp('hot-beverage', 'in-hand'); say(pick(['Mine now. I have a deadline.', 'Coffee acquired. Productivity +200%.'])); setTimeout(hideProp, 2600); },
+    function () { showProp('laptop', 'in-hand'); anim('do-shake', 1200); say(pick(['Fixing your bug... I added three more.', 'git commit -m "fixed stuff"', 'Asking ChatGPT how to be a squirrel...'])); setTimeout(hideProp, 2600); },
+    function () { showProp('light-bulb', 'above'); anim('do-jump', 600); say(pick(['New paper idea: nuts as a service!', 'Eureka! Bury nuts in the cloud.'])); setTimeout(hideProp, 2400); },
+    function () { showProp('popcorn', 'in-hand'); say(pick(['Watching your research talk. Thrilling!', 'Waiting for Reviewer 2 like...'])); setTimeout(hideProp, 2600); },
+    function () { showProp('red-heart', 'above'); anim('do-jump', 600); say(pick(['You click, I come. Best friends!', 'Thanks for visiting!'])); setTimeout(hideProp, 2000); },
+    function () { showProp('balloon', 'above'); anim('do-jump', 600); say(pick(['Party in the lab!', 'Paper accepted! Probably.'])); setTimeout(hideProp, 2400); }
+  ];
+  var order = []; function nextAct() { if (!order.length) order = ACTS.slice().sort(function () { return Math.random() - .5; }); return order.pop(); }
+
+  function goTo(cx, cy) {
+    var nx = Math.max(6, Math.min(window.innerWidth - 80, cx - 36)), ny = Math.max(70, Math.min(window.innerHeight - 90, cy - 60));
+    var dist = Math.hypot(nx - x, ny - y), dur = Math.min(1400, 280 + dist * 0.9);
+    body.classList.toggle('face-left', nx < x); sq.classList.add('is-running'); busy = true;
+    place(nx, ny, dur);
+    setTimeout(function () { sq.classList.remove('is-running'); busy = false; act(cx, cy); }, dur);
+  }
+  function act(cx, cy) {
+    total++;
+    if (total % 11 === 0) { asleep = true; showProp('zzz', 'above'); say('Out of battery. Click me for coffee.', 4000); return; }
+    if (Math.random() < 0.35) dropNut(cx + (Math.random() - .5) * 40, cy + 30);
+    chirp(false); nextAct()();
+  }
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('a,button,input,textarea,select,video,label,canvas,[role=button],.sq,.sq__nut,.sq__count')) return;
+    if (asleep) { say('Zzz... (click me to wake me up)'); return; }
+    var now = Date.now(); clicks = clicks.filter(function (t) { return now - t < 2000; }); clicks.push(now);
+    if (clicks.length >= 5) { clicks = []; showProp('face-with-spiral-eyes', 'on-face'); anim('do-spin', 900); say(pick(['Too many clicks! 429: Rate limited.', 'Whoa, slow down! My CPU is a walnut.'])); setTimeout(hideProp, 2000); return; }
+    if (busy) return;
+    goTo(e.clientX, e.clientY);
+  });
+  body.addEventListener('click', function (e) {
+    e.stopPropagation();
+    if (asleep) { asleep = false; showProp('hot-beverage', 'in-hand'); anim('do-jump', 600); chirp(true); say('Coffee! I\'m back online.'); setTimeout(hideProp, 2000); return; }
+    if (busy) return;
+    chirp(true); say(pick(['Can\'t catch me!', 'Nope!', 'Too slow!']), 1600);
+    goTo(40 + Math.random() * (window.innerWidth - 120), 120 + Math.random() * (window.innerHeight - 240));
+  });
+  document.getElementById('sq-close').addEventListener('click', function (e) {
+    e.stopPropagation(); say('Bye! See you next visit.', 1200); sq.classList.add('is-leaving');
+    try { sessionStorage.setItem('sqHome', '1'); } catch (er) {}
+    setTimeout(function () { sq.remove(); counter.remove(); }, 900);
+  });
+  window.addEventListener('resize', function () { place(Math.min(x, window.innerWidth - 80), Math.min(y, window.innerHeight - 90), 0); });
+  setTimeout(function () { say('Hi! Click anywhere on the page and I\'ll come over.', 4200); anim('do-jump', 600); }, 1200);
+})();
+</script>
