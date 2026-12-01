@@ -17,6 +17,9 @@ excerpt: |
         </ul>     
     </div>
 collection: portfolio
+thumb: "/images/portfolio/learning_curve_random_forest.png"
+tag: "Data mining"
+summary: "Classifies tweets to find genuine medical experts on Twitter."
 ---
 
 ## Overview 🌐

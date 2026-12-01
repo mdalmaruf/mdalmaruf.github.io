@@ -6,14 +6,17 @@ order: 3
 excerpt: |
   A next-generation embedded DevOps research direction connecting feature discovery, testing, hardware-aware delivery, and assurance for long-lived embedded software.
 
-  <figure class='project-media'><img src='/images/portfolio/DevOps1.jpg' alt='Illustration of a software development and DevOps workflow'><figcaption>AI-assisted embedded DevOps workflow</figcaption></figure>
+  <figure class='project-media'><img src='/images/research/testing.svg' alt='Hardware-in-the-loop bench and CI pipeline'><figcaption>From unit tests to hardware in the loop on every change</figcaption></figure>
+thumb: "/images/research/testing.svg"
+tag: "Embedded DevOps"
+summary: "An agile pipeline that builds, tests and verifies embedded software on every change, up to hardware in the loop."
 ---
 
 ## Overview
 
 ESOps investigates an AI-assisted delivery pipeline for embedded systems. The goal is to connect software understanding and reuse with disciplined testing, deployment, and assurance activities.
 
-<figure class='project-media'><img src='/images/portfolio/DevOps1.jpg' alt='Illustration of a software development and DevOps workflow'><figcaption>AI-assisted embedded DevOps workflow</figcaption></figure>
+<figure class='project-media'><img src='/images/research/testing.svg' alt='Hardware-in-the-loop bench and CI pipeline'><figcaption>From unit tests to hardware in the loop on every change</figcaption></figure>
 
 ## Research themes
 

@@ -21,6 +21,9 @@ excerpt: |
         </ul>     
     </div>
 collection: portfolio
+thumb: "/images/research/ota.svg"
+tag: "Connected vehicles"
+summary: "Fog-assisted over-the-air updates for vehicles, with learned delay prediction and node allocation."
 ---
 
 ## Abstract

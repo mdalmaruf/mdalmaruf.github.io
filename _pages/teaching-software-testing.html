@@ -1,0 +1,34 @@
+---
+title: "Software Testing and Automation"
+permalink: /teaching/software-testing/
+author_profile: true
+classes: wide
+---
+{% include base_path %}
+
+<div class="course-hero">
+  <img src="{{ base_path }}/images/teaching/unit-tests-pass.png" alt="Terminal showing seventeen JUnit tests passing" style="background:#0c0c0c;padding:14px">
+  <div>
+    <p class="kicker">Durham College INFT 1207 · open material</p>
+    <h2>Break the code on purpose, and let a test catch it</h2>
+    <p>Students learn testing with programs small enough to understand in minutes: a console calculator and the delivery rules of the SkyDrop simulator. They run the tests, break the code on purpose, make the common beginner mistakes, and then automate everything in a CI pipeline that runs on every push.</p>
+    <div class="meta-row"><span>Python unittest</span><span>JUnit 4 and 5</span><span>Code coverage</span><span>GitHub Actions</span></div>
+  </div>
+</div>
+
+<div class="section-head"><h2>Material</h2></div>
+<table class="tbl">
+  <thead><tr><th>Repository</th><th>What students do</th><th>Needs</th></tr></thead>
+  <tbody>
+    <tr><td><a href="https://github.com/mdalmaruf/unit-testing-demo"><strong>unit-testing-demo</strong></a></td><td>The same calculator in Python and Java. Run it, run the tests, let a test find a bug, remove a safety check and see an error, and learn the most useful <code>assert</code> methods. Every step has macOS and Windows commands with screenshots.</td><td>Python 3, JDK</td></tr>
+    <tr><td><a href="https://github.com/mdalmaruf/skydrop-testing-ci"><strong>skydrop-testing-ci</strong></a></td><td>Five SkyDrop delivery rules (weight, size, fee, time, battery) tested with JUnit 5, measured with coverage, reviewed in pull requests, and checked by GitHub Actions. Coverage is published to GitHub Pages when <code>main</code> passes.</td><td>JDK 17, VS Code, Git</td></tr>
+    <tr><td><a href="https://github.com/mdalmaruf/LabCode-INFT-1207"><strong>LabCode-INFT-1207</strong></a></td><td>Course lab code with a starter CI workflow.</td><td>Python 3</td></tr>
+    <tr><td><a href="https://github.com/mdalmaruf/Selenium"><strong>Selenium</strong></a></td><td>Browser automation for web application testing.</td><td>Python, Selenium</td></tr>
+  </tbody>
+</table>
+
+<div class="section-head"><h2>Topics</h2></div>
+<div class="split">
+  <div><h3>Designing tests</h3><ul><li>Unit, integration and system testing</li><li>Equivalence classes and boundary values</li><li>Test-first development</li><li>Reading test failures and errors</li></ul></div>
+  <div><h3>Automating them</h3><ul><li>Coverage and what it does not tell you</li><li>Git, pull requests and code review</li><li>CI/CD with GitHub Actions</li><li>Web UI automation with Selenium</li></ul></div>
+</div>

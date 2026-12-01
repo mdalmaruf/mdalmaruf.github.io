@@ -3,36 +3,35 @@ layout: archive
 title: "Gallery"
 permalink: /gallery/
 author_profile: true
+classes: wide
 redirect_from:
   - /gallery
 ---
-<div class="gallery">
-  <div class="gallery-item">
-    <img src="/images/gallery/img4.jpg" alt="PhD defense day at Ontario Tech University">
-    <div class="gallery-item-label">Date: 16/11/2023<br>Location: ACE-4010<br>Event: PhD Defense Day</div>
-  </div>
-  <div class="gallery-item">
-    <img src="/images/gallery/img3.jpg" alt="Visit to Old Port Montreal">
-    <div class="gallery-item-label">Date: 03/03/2023<br>Location: Old Port Montreal<br>Event: Montreal Tour</div>
-  </div>
-  <div class="gallery-item">
-    <img src="/images/gallery/img2.jpg" alt="Canada Day at Lakeview Park in Oshawa">
-    <div class="gallery-item-label">Date: 01/07/2023<br>Location: LakeView Park Oshawa<br>Event: Canada Day</div>
-  </div>
-  <div class="gallery-item">
-    <img src="/images/gallery/img1.jpg" alt="Sunrise at Ontario Tech University">
-    <div class="gallery-item-label">Date: 01/01/2023<br>Location: Ontario Tech<br>Event: Sun Rise</div>
-  </div>
-  <div class="gallery-item">
-    <img src="/images/gallery/img7.jpg" alt="IEEE IRI 2024 in San Jose, California">
-    <div class="gallery-item-label">Date: 09/08/2024<br>Location: San Jose, CA, USA<br>Event: IEEE IRI'24</div>
-  </div>
-  <div class="gallery-item">
-    <img src="/images/gallery/img6.jpg" alt="Visit to the Texas State Capitol during ICCPS">
-    <div class="gallery-item-label">Date: 11/05/2023<br>Location: Texas State Capitol<br>Event: ICCPS</div>
-  </div>
-  <div class="gallery-item">
-    <img src="/images/gallery/img5.jpg" alt="IECON conference visit to Washington, DC">
-    <div class="gallery-item-label">Date: 25/10/2018<br>Location: Washington DC<br>Event: IECON</div>
-  </div>
+<p class="lead">Conferences, campus life and a few places along the way. Click a photo to see it larger.</p>
+
+<div class="gallery gallery--grid">
+  <figure class="gallery-item"><img src="/images/gallery/img4.jpg" alt="PhD defense day at Ontario Tech University" loading="lazy"><figcaption class="gallery-item-label"><strong>PhD defense day</strong>Ontario Tech University, ACE-4010 · 16 Nov 2023</figcaption></figure>
+  <figure class="gallery-item"><img src="/images/gallery/img7.jpg" alt="IEEE IRI 2024 Best Paper Award certificate for FeaMod" loading="lazy"><figcaption class="gallery-item-label"><strong>Best Paper Award, IEEE IRI 2024</strong>San Jose, California · 9 Aug 2024</figcaption></figure>
+  <figure class="gallery-item"><img src="/images/gallery/img6.jpg" alt="Texas State Capitol during ICCPS 2023" loading="lazy"><figcaption class="gallery-item-label"><strong>ACM/IEEE ICCPS 2023</strong>Texas State Capitol · 11 May 2023</figcaption></figure>
+  <figure class="gallery-item"><img src="/images/gallery/img5.jpg" alt="IECON 2018 in Washington, DC" loading="lazy"><figcaption class="gallery-item-label"><strong>IEEE IECON 2018</strong>Washington, DC · 25 Oct 2018</figcaption></figure>
+  <figure class="gallery-item"><img src="/images/gallery/img3.jpg" alt="Old Port of Montreal" loading="lazy"><figcaption class="gallery-item-label"><strong>Montreal tour</strong>Old Port Montreal · 3 Mar 2023</figcaption></figure>
+  <figure class="gallery-item"><img src="/images/gallery/img2.jpg" alt="Canada Day at Lakeview Park, Oshawa" loading="lazy"><figcaption class="gallery-item-label"><strong>Canada Day</strong>Lakeview Park, Oshawa · 1 Jul 2023</figcaption></figure>
+  <figure class="gallery-item"><img src="/images/gallery/img1.jpg" alt="Sunrise at Ontario Tech University" loading="lazy"><figcaption class="gallery-item-label"><strong>New Year sunrise</strong>Ontario Tech University · 1 Jan 2023</figcaption></figure>
 </div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer"><button type="button" aria-label="Close">×</button><img alt=""><p></p></div>
+<script>
+(function () {
+  var box = document.getElementById('lightbox'), img = box.querySelector('img'), cap = box.querySelector('p');
+  document.querySelectorAll('.gallery--grid .gallery-item').forEach(function (fig) {
+    fig.addEventListener('click', function () {
+      var i = fig.querySelector('img');
+      img.src = i.src; img.alt = i.alt; cap.textContent = fig.querySelector('figcaption').textContent;
+      box.classList.add('is-open');
+    });
+  });
+  function close() { box.classList.remove('is-open'); }
+  box.addEventListener('click', function (e) { if (e.target !== img) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
+</script>

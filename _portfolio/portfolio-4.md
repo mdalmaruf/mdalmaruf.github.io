@@ -17,6 +17,9 @@ excerpt: |
     </ul>
     </div>
 collection: portfolio
+thumb: "/images/portfolio/Optimized_Parallel_Execution_grpah.png"
+tag: "Parallel computing"
+summary: "Speeding up matrix multiplication with OpenMP and comparing scheduling strategies."
 ---
 
 ## Overview 🌐

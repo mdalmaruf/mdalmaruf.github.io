@@ -20,6 +20,9 @@ excerpt: |
     </ul>
     </div>
 collection: portfolio
+thumb: "/images/portfolio/AirlineTrajectory.png"
+tag: "Aviation analytics"
+summary: "Detects aircraft landing behaviour and predicts flight paths for air traffic controllers."
 ---
 
 ## Overview 🌐

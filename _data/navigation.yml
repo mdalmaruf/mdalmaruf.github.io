@@ -1,32 +1,31 @@
-# main links links
+# main links
 main:
-    
+  - title: "Research"
+    url: /research/
+
   - title: "Projects"
     url: /portfolio/
-  
+
   - title: "Publications"
     url: /publications/
 
-  - title: "Education"
-    url: /education/    
+  - title: "Teaching"
+    url: /teaching/
 
-  - title: "Experience"
-    url: /experience/     
-  
   - title: "Blog Posts"
     url: /year-archive/
-    
-  - title: "CV"
-    url: /cv/
-    
+
   - title: "Gallery"
     url: /gallery/
 
   - title: "NEST Research Lab"
     url: /nest-research-lab/
-  
 
-  # - title: "About Me"
-  #   url: /about/
+  - title: "CV"
+    url: /cv/
 
+  - title: "Education"
+    url: /education/
 
+  - title: "Experience"
+    url: /experience/

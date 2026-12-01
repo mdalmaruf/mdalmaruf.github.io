@@ -1,29 +1,30 @@
 ---
 layout: archive
-title: "Projects Overview"
+title: "Projects"
 permalink: /portfolio/
 author_profile: true
-redirect_from: 
+classes: wide
+redirect_from:
   - /portfolio
   - /portfolio.html
 ---
-
 {% include base_path %}
 
-<h2>Current Research Projects</h2>
+<p class="lead">Current projects of the <a href="https://nestresearchlab.ca/">NEST Research Lab</a> and earlier work. Each page shows the system model, the question behind it and the related papers or code.</p>
 
-<p>The following active projects connect embedded software, intelligent systems, and physical testbeds.</p>
-
+<div class="section-head"><h2>Current projects</h2></div>
 {% assign current_projects = site.portfolio | where: "project_group", "current" | sort: "order" %}
+<div class="card-grid">
 {% for post in current_projects %}
-  {% include archive-single.html %}
+  <a class="card" href="{{ base_path }}{{ post.url }}"><div class="card__media"><img src="{{ base_path }}{{ post.thumb }}" alt="{{ post.title }}"></div><div class="card__body"><span class="card__meta">{{ post.tag }}</span><h3>{{ post.title }}</h3><p>{{ post.summary }}</p></div></a>
 {% endfor %}
+</div>
 
-<h2>Selected Previous Projects</h2>
-
+<div class="section-head"><h2>Earlier projects</h2></div>
+<div class="card-grid">
 {% for post in site.portfolio %}
   {% unless post.project_group == "current" %}
-    {% include archive-single.html %}
+  <a class="card" href="{{ base_path }}{{ post.url }}"><div class="card__media"><img src="{{ base_path }}{{ post.thumb }}" alt="{{ post.title }}"></div><div class="card__body"><span class="card__meta">{{ post.tag }}</span><h3>{{ post.title }}</h3><p>{{ post.summary }}</p></div></a>
   {% endunless %}
 {% endfor %}
-
+</div>

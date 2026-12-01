@@ -18,6 +18,9 @@ excerpt: |
     </ul>
     </div>
 collection: portfolio
+thumb: "/images/portfolio/InterfaceFeaMod.JPG"
+tag: "Software reuse"
+summary: "FeaMod extracts features and requirements from embedded code and builds feature models for reuse."
 ---
 
 ## Overview 🌐
