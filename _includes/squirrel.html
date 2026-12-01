@@ -132,19 +132,19 @@
 
   /* one-click life story */
   var STORY = [
-    { sky: ['#bfe6ff', '#e8f7ff'], ground: '#86d36b', items: [['sun', 82, 70, 46, 'spin'], ['deciduous-tree', 10, 22, 70], ['evergreen-tree', 26, 22, 54], ['sunflower', 60, 20, 34], ['tulip', 70, 20, 28], ['herb', 46, 18, 26]], sq: [20, 'walk'],
+    { sky: ['#bfe6ff', '#e8f7ff'], ground: '#86d36b', items: [['sun', 82, 70, 46, 'spin'], ['deciduous-tree', 10, 22, 70], ['evergreen-tree', 26, 22, 54], ['sunflower', 60, 20, 34], ['tulip', 70, 20, 28], ['herb', 46, 18, 26]], sq: [20, 'walk', 'r'],
       text: 'Once upon a time, I lived where snow never fell. Just green fields, as far as I could hop.' },
-    { sky: ['#bfe6ff', '#eafaff'], ground: '#86d36b', water: true, items: [['sun', 12, 72, 40], ['fishing-pole', 56, 34, 50], ['tropical-fish', 78, 12, 34, 'jump'], ['fish', 90, 8, 28, 'jump2']], sq: [44, ''],
+    { sky: ['#bfe6ff', '#eafaff'], ground: '#86d36b', water: true, items: [['sun', 12, 72, 40], ['fishing-pole', 56, 34, 50], ['tropical-fish', 78, 12, 34, 'jump'], ['fish', 90, 8, 28, 'jump2']], sq: [44, '', 'r'],
       text: 'Every day I walked through the fields to my favourite spot. I loved fishing.' },
-    { sky: ['#ffe8c7', '#fff6e6'], ground: '#8fd877', items: [['busts-in-silhouette', 18, 22, 58], ['people-hugging', 70, 22, 58], ['red-heart', 48, 64, 30, 'bob']], sq: [44, 'hop'],
+    { sky: ['#ffe8c7', '#fff6e6'], ground: '#8fd877', items: [['busts-in-silhouette', 18, 22, 58], ['people-hugging', 70, 22, 58], ['red-heart', 48, 64, 30, 'bob']], sq: [44, 'hop', 'look'],
       text: 'Friends were always around. Life was warm and green.' },
-    { sky: ['#dbe7f5', '#f3f7fc'], ground: '#a7c79a', items: [['luggage', 30, 20, 46], ['package', 62, 20, 40], ['airplane', -10, 66, 46, 'fly']], sq: [46, 'hop'],
+    { sky: ['#dbe7f5', '#f3f7fc'], ground: '#a7c79a', items: [['luggage', 26, 20, 40, 'carry'], ['package', 72, 20, 40], ['airplane', -10, 66, 46, 'fly']], sq: [46, 'walk2', 'r'],
       text: 'Then life, and a little social pressure, said: time to move. So I packed my bags.' },
-    { sky: ['#b9d3ea', '#e9f2fa'], ground: '#f4f8fc', snow: 30, items: [['snowman', 74, 20, 62], ['evergreen-tree', 12, 22, 60], ['evergreen-tree', 24, 22, 44], ['scarf', 47, 30, 24]], sq: [44, 'hop'],
+    { sky: ['#b9d3ea', '#e9f2fa'], ground: '#f4f8fc', snow: 30, items: [['snowman', 74, 20, 62], ['evergreen-tree', 12, 22, 60], ['evergreen-tree', 24, 22, 44], ['scarf', 47, 30, 24]], sq: [44, 'hop', 'look'],
       text: 'I landed on a snowy island. And guess what? I love the snow!' },
-    { sky: ['#9fb4c8', '#d9e3ec'], ground: '#eef3f8', snow: 18, items: [['bust-in-silhouette', 84, 26, 30, 'fade'], ['fallen-leaf', 62, 30, 26, 'fall'], ['balance-scale', 22, 24, 48]], sq: [46, ''],
+    { sky: ['#9fb4c8', '#d9e3ec'], ground: '#eef3f8', snow: 18, items: [['bust-in-silhouette', 84, 26, 30, 'fade'], ['fallen-leaf', 62, 30, 26, 'fall'], ['balance-scale', 22, 24, 48]], sq: [46, '', 'turnaway'],
       text: 'Over time, I lost touch with old friends. Every choice has a trade-off.' },
-    { sky: ['#8ea6bd', '#cfdbe6'], ground: '#f8fbfd', snow: 60, items: [['eyes', 52, 44, 30, 'bob'], ['busts-in-silhouette', 82, 22, 44], ['house', 12, 22, 58], ['gloves', 34, 22, 26]], sq: [44, 'peek'],
+    { sky: ['#8ea6bd', '#cfdbe6'], ground: '#f8fbfd', snow: 60, items: [['eyes', 52, 44, 30, 'bob'], ['busts-in-silhouette', 82, 22, 44], ['house', 12, 22, 58], ['gloves', 34, 22, 26]], sq: [44, 'peek', 'look2'],
       text: 'So I chose not to hide. That\'s why you\'ll find me out even in heavy snow, checking what everyone is up to. :D' }
   ];
   var storyEl = document.getElementById('sq-story'), sceneEl = document.getElementById('sq-scene'), textEl = document.getElementById('sq-text'), dotsEl = document.getElementById('sq-dots');
@@ -157,7 +157,7 @@
     if (sc.water) h += '<div class="sq-story__water"></div>';
     h += '<div class="sq-story__ground" style="background:' + sc.ground + '"></div>';
     sc.items.forEach(function (it) { h += '<img class="sq-story__it ' + (it[4] || '') + '" src="' + G + it[0] + '.svg" alt="" style="left:' + it[1] + '%;bottom:' + it[2] + '%;width:' + it[3] + 'px;height:' + it[3] + 'px">'; });
-    h += '<img class="sq-story__sq ' + sc.sq[1] + '" src="' + G + 'chipmunk.svg" alt="" style="left:' + sc.sq[0] + '%">';
+    h += '<div class="sq-story__sq ' + sc.sq[1] + '" style="left:' + sc.sq[0] + '%"><img class="sq-story__face face-' + (sc.sq[2] || 'l') + '" src="' + G + 'chipmunk.svg" alt=""></div>';
     if (sc.snow) { for (var k = 0; k < sc.snow; k++) h += '<i class="sq-story__flake" style="left:' + (Math.random() * 100) + '%;animation-delay:-' + (Math.random() * 6).toFixed(2) + 's;animation-duration:' + (3 + Math.random() * 4).toFixed(2) + 's;width:' + (3 + Math.random() * 5).toFixed(1) + 'px"></i>'; }
     sceneEl.innerHTML = h; textEl.textContent = sc.text;
     [].forEach.call(dotsEl.children, function (d, k) { d.className = k === i ? 'on' : ''; });
