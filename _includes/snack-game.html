@@ -84,7 +84,7 @@
   // ---- game state ----
   var W = 800, H = 400, S;
   function resize() {
-    var w = cv.parentNode.clientWidth || 800; var narrow = w < 620; W = narrow ? 420 : 800; H = Math.round(W * (narrow ? 1.2 : 0.5));
+    var w = cv.parentNode.clientWidth || 800; var narrow = w < 620; W = narrow ? 420 : 800; H = Math.round(W * (narrow ? Math.max(1.2, 500 / w) : Math.min(0.68, Math.max(0.5, 450 / w))));
     cv.width = W; cv.height = H;
   }
   resize(); window.addEventListener('resize', resize);
