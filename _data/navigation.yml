@@ -24,8 +24,9 @@ main:
   - title: "CV"
     url: /cv/
 
-  - title: "Education"
-    url: /education/
+  # Hidden for now. Remove the # on the next two lines to show it again.
+  # - title: "Education"
+  #   url: /education/
 
   # Hidden for now. Remove the # on the next two lines to show it again.
   # - title: "Experience"
