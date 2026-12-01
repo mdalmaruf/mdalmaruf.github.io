@@ -11,17 +11,27 @@
 <script>
 (function () {
   var sq = document.getElementById('sq'); if (!sq) return;
+  document.body.appendChild(sq); document.body.appendChild(document.getElementById('sq-count'));
   try { if (sessionStorage.getItem('sqHome') === '1') { sq.remove(); return; } } catch (e) {}
   var body = document.getElementById('sq-body'), bubble = document.getElementById('sq-bubble'), prop = document.getElementById('sq-prop');
   var counter = document.getElementById('sq-count'), countEl = counter.querySelector('span');
-  var G = '/images/game/', x = 24, y = window.innerHeight - 110, busy = false, clicks = [], total = 0, nuts = 0, asleep = false, bubbleT;
+  var G = '/images/game/', x = 24, y = 160, busy = false, clicks = [], total = 0, nuts = 0, asleep = false, bubbleT;
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function place(nx, ny, dur) {
     sq.style.transition = 'left ' + dur + 'ms ease-in-out, top ' + dur + 'ms ease-in-out';
     sq.style.left = nx + 'px'; sq.style.top = ny + 'px'; x = nx; y = ny;
+    sq.classList.toggle('bubble-left', nx + 240 > document.documentElement.clientWidth);
   }
-  place(x, y, 0);
+  function home() {
+    var av = document.querySelector('.author__avatar img'), r = av && av.getBoundingClientRect();
+    if (r && r.width) {
+      if (window.innerWidth >= 925) { x = r.right + 10; y = r.bottom + window.scrollY - 70; }
+      else { var nm = document.querySelector('.author__name'), q = nm && nm.getBoundingClientRect(); if (q && q.width) { var rg = document.createRange(); rg.selectNodeContents(nm); var tr = rg.getBoundingClientRect(); x = Math.min(window.innerWidth - 64, tr.right + 12); y = q.bottom + window.scrollY - 44; } else { x = window.innerWidth - 64; y = r.top + window.scrollY; } }
+    }
+    place(x, y, 0);
+  }
+  home();
   function say(t, ms) { clearTimeout(bubbleT); bubble.textContent = t; bubble.classList.add('is-on'); bubbleT = setTimeout(function () { bubble.classList.remove('is-on'); }, ms || 2600); }
   function showProp(n, cls) { prop.src = G + n + '.svg'; prop.className = 'sq__prop ' + (cls || ''); prop.hidden = false; }
   function hideProp() { prop.hidden = true; }
@@ -36,7 +46,7 @@
   }
   function dropNut(px, py) {
     var n = document.createElement('img'); n.src = G + 'chestnut.svg'; n.className = 'sq__nut'; n.alt = '';
-    n.style.left = (px - 12) + 'px'; n.style.top = (py - 12) + 'px'; document.body.appendChild(n);
+    n.style.left = (px - 12) + 'px'; n.style.top = (py - 12 + window.scrollY) + 'px'; document.body.appendChild(n);
     n.addEventListener('click', function (e) { e.stopPropagation(); n.remove(); nuts++; counter.hidden = false; countEl.textContent = nuts; chirp(true);
       say(pick(['Hey, that was my snack!', 'Finders keepers? Fine.', 'You owe me ' + nuts + ' nut' + (nuts > 1 ? 's' : '') + '.'])); });
     setTimeout(function () { n.classList.add('is-gone'); setTimeout(function () { n.remove(); }, 600); }, 9000);
@@ -55,7 +65,7 @@
   var order = []; function nextAct() { if (!order.length) order = ACTS.slice().sort(function () { return Math.random() - .5; }); return order.pop(); }
 
   function goTo(cx, cy) {
-    var nx = Math.max(6, Math.min(window.innerWidth - 80, cx - 36)), ny = Math.max(70, Math.min(window.innerHeight - 90, cy - 60));
+    var nx = Math.max(6, Math.min(document.documentElement.clientWidth - 80, cx - 36)), ny = Math.max(70, cy + window.scrollY - 60);
     var dist = Math.hypot(nx - x, ny - y), dur = Math.min(1400, 280 + dist * 0.9);
     body.classList.toggle('face-left', nx < x); sq.classList.add('is-running'); busy = true;
     place(nx, ny, dur);
@@ -87,7 +97,8 @@
     try { sessionStorage.setItem('sqHome', '1'); } catch (er) {}
     setTimeout(function () { sq.remove(); counter.remove(); }, 900);
   });
-  window.addEventListener('resize', function () { place(Math.min(x, window.innerWidth - 80), Math.min(y, window.innerHeight - 90), 0); });
+  window.addEventListener('resize', function () { place(Math.min(x, document.documentElement.clientWidth - 80), y, 0); });
+  window.addEventListener('load', function () { if (!busy && total === 0) home(); });
   setTimeout(function () { say('Hi! Click anywhere on the page and I\'ll come over.', 4200); anim('do-jump', 600); }, 1200);
 })();
 </script>
