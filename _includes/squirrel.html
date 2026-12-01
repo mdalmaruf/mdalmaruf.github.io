@@ -23,6 +23,27 @@
     sq.style.left = nx + 'px'; sq.style.top = ny + 'px'; x = nx; y = ny;
     sq.classList.toggle('bubble-left', nx + 240 > document.documentElement.clientWidth);
   }
+  function homeXY() {
+    var hx = 24, hy = 160, av = document.querySelector('.author__avatar img'), r = av && av.getBoundingClientRect();
+    if (r && r.width) {
+      if (window.innerWidth >= 925) { hx = r.right + 10; hy = r.bottom + window.scrollY - 70; }
+      else { var nm = document.querySelector('.author__name'), q = nm && nm.getBoundingClientRect(); if (q && q.width) { var rg = document.createRange(); rg.selectNodeContents(nm); var tr = rg.getBoundingClientRect(); hx = Math.min(window.innerWidth - 64, tr.right + 12); hy = q.bottom + window.scrollY - 44; } else { hx = window.innerWidth - 64; hy = r.top + window.scrollY; } }
+    }
+    return [hx, hy];
+  }
+  var idleT, atHome = true;
+  function stick() { if (!atHome || busy) return; var h = homeXY(); place(h[0], h[1], 0); }
+  window.addEventListener('scroll', function () { window.requestAnimationFrame(stick); }, { passive: true });
+  function goHomeLater() {
+    clearTimeout(idleT);
+    idleT = setTimeout(function () {
+      if (busy || asleep) return goHomeLater();
+      var h = homeXY(); if (Math.abs(h[0] - x) < 4 && Math.abs(h[1] - y) < 4) return;
+      var dist = Math.hypot(h[0] - x, h[1] - y), dur = Math.min(1800, 300 + dist * 0.9);
+      body.classList.toggle('face-left', h[0] < x); sq.classList.add('is-running'); busy = true; place(h[0], h[1], dur);
+      setTimeout(function () { sq.classList.remove('is-running'); busy = false; body.classList.remove('face-left'); atHome = true; stick(); }, dur);
+    }, 9000);
+  }
   function home() {
     var av = document.querySelector('.author__avatar img'), r = av && av.getBoundingClientRect();
     if (r && r.width) {
@@ -56,9 +77,9 @@
     function () { showProp('sunglasses', 'on-face'); say(pick(['Too cool for code review.', 'I only deploy in sunglasses.'])); setTimeout(hideProp, 2600); },
     function () { showProp('musical-notes', 'above'); anim('do-dance', 1600); say(pick(['Deploy dance!', 'Tests passed. Dance time!'])); setTimeout(hideProp, 1700); },
     function () { showProp('hot-beverage', 'in-hand'); say(pick(['Mine now. I have a deadline.', 'Coffee acquired. Productivity +200%.'])); setTimeout(hideProp, 2600); },
-    function () { showProp('laptop', 'in-hand'); anim('do-shake', 1200); say(pick(['Fixing your bug... I added three more.', 'git commit -m "fixed stuff"', 'Asking ChatGPT how to be a squirrel...'])); setTimeout(hideProp, 2600); },
+    function () { showProp('laptop', 'in-hand'); anim('do-shake', 1200); say(pick(['Fixing your bug... I added three more.', 'git commit -m "fixed stuff"', 'Asking an AI how to be a squirrel...'])); setTimeout(hideProp, 2600); },
     function () { showProp('light-bulb', 'above'); anim('do-jump', 600); say(pick(['New paper idea: nuts as a service!', 'Eureka! Bury nuts in the cloud.'])); setTimeout(hideProp, 2400); },
-    function () { showProp('popcorn', 'in-hand'); say(pick(['Watching your research talk. Thrilling!', 'Waiting for Reviewer 2 like...'])); setTimeout(hideProp, 2600); },
+    function () { showProp('popcorn', 'in-hand'); say(pick(['Popcorn ready for the demo!', 'Waiting for Reviewer 2 like...'])); setTimeout(hideProp, 2600); },
     function () { showProp('red-heart', 'above'); anim('do-jump', 600); say(pick(['You click, I come. Best friends!', 'Thanks for visiting!'])); setTimeout(hideProp, 2000); },
     function () { showProp('balloon', 'above'); anim('do-jump', 600); say(pick(['Party in the lab!', 'Paper accepted! Probably.'])); setTimeout(hideProp, 2400); }
   ];
@@ -67,9 +88,9 @@
   function goTo(cx, cy) {
     var nx = Math.max(6, Math.min(document.documentElement.clientWidth - 80, cx - 36)), ny = Math.max(70, cy + window.scrollY - 60);
     var dist = Math.hypot(nx - x, ny - y), dur = Math.min(1400, 280 + dist * 0.9);
-    body.classList.toggle('face-left', nx < x); sq.classList.add('is-running'); busy = true;
+    body.classList.toggle('face-left', nx < x); sq.classList.add('is-running'); busy = true; atHome = false;
     place(nx, ny, dur);
-    setTimeout(function () { sq.classList.remove('is-running'); busy = false; act(cx, cy); }, dur);
+    setTimeout(function () { sq.classList.remove('is-running'); busy = false; act(cx, cy); goHomeLater(); }, dur);
   }
   function act(cx, cy) {
     total++;
@@ -78,7 +99,7 @@
     chirp(false); nextAct()();
   }
   document.addEventListener('click', function (e) {
-    if (e.target.closest('a,button,input,textarea,select,video,label,canvas,[role=button],.sq,.sq__nut,.sq__count')) return;
+    if (e.target.closest('a,button,input,textarea,select,video,label,canvas,figure,table,[role=button],.lightbox,.sq,.sq__nut,.sq__count')) return;
     if (asleep) { say('Zzz... (click me to wake me up)'); return; }
     var now = Date.now(); clicks = clicks.filter(function (t) { return now - t < 2000; }); clicks.push(now);
     if (clicks.length >= 5) { clicks = []; showProp('face-with-spiral-eyes', 'on-face'); anim('do-spin', 900); say(pick(['Too many clicks! 429: Rate limited.', 'Whoa, slow down! My CPU is a walnut.'])); setTimeout(hideProp, 2000); return; }
@@ -89,7 +110,7 @@
     e.stopPropagation();
     if (asleep) { asleep = false; showProp('hot-beverage', 'in-hand'); anim('do-jump', 600); chirp(true); say('Coffee! I\'m back online.'); setTimeout(hideProp, 2000); return; }
     if (busy) return;
-    chirp(true); say(pick(['Can\'t catch me!', 'Nope!', 'Too slow!']), 1600);
+    chirp(true); say(pick(['Can\'t catch me!', 'Almost got me!', 'Wheee!']), 1600);
     goTo(40 + Math.random() * (window.innerWidth - 120), 120 + Math.random() * (window.innerHeight - 240));
   });
   document.getElementById('sq-close').addEventListener('click', function (e) {
@@ -97,8 +118,9 @@
     try { sessionStorage.setItem('sqHome', '1'); } catch (er) {}
     setTimeout(function () { sq.remove(); counter.remove(); }, 900);
   });
-  window.addEventListener('resize', function () { place(Math.min(x, document.documentElement.clientWidth - 80), y, 0); });
+  window.addEventListener('resize', function () { if (atHome) stick(); else place(Math.min(x, document.documentElement.clientWidth - 80), y, 0); });
   window.addEventListener('load', function () { if (!busy && total === 0) home(); });
-  setTimeout(function () { say('Hi! Click anywhere on the page and I\'ll come over.', 4200); anim('do-jump', 600); }, 1200);
+  var greeted = false; try { greeted = sessionStorage.getItem('sqGreeted') === '1'; sessionStorage.setItem('sqGreeted', '1'); } catch (e) {}
+  setTimeout(function () { anim('do-jump', 600); if (!greeted) say('Hi! Click anywhere on the page and I\'ll come over.', 4200); }, 1200);
 })();
 </script>
