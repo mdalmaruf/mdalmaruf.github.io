@@ -1,0 +1,53 @@
+---
+title: "COSC 5606 Database Management Systems"
+permalink: /teaching/cosc-5606/
+author_profile: true
+classes: wide
+---
+{% include base_path %}
+
+<div class="course-hero">
+  <img src="{{ base_path }}/images/teaching/db-btree.png" alt="B-tree index with root, internal and leaf pages" style="padding:10px">
+  <div>
+    <p class="kicker">Algoma University · Winter 2026 (W01) and Fall 2026 · Graduate</p>
+    <h2>How databases really answer a query</h2>
+    <p>A graduate course on the internals of database systems: how a query is planned and executed, why an index makes it fast, how transactions stay correct under concurrency, and when a document store such as MongoDB is the better choice. Students measure every claim on a real server rather than taking it on trust.</p>
+    <div class="meta-row"><span>MySQL 8 + Workbench</span><span>MongoDB + Compass</span><span>IEEE-format project paper</span></div>
+    <div class="btn-row"><a class="btn btn--primary" href="https://github.com/mdalmaruf/Database-Indexing">Indexing activity</a><a class="btn btn--inverse" href="https://github.com/mdalmaruf/Database-Management-System">Course repository</a></div>
+  </div>
+</div>
+
+<div class="section-head"><h2>Topics</h2></div>
+<div class="split">
+  <div>
+    <h3>Inside the engine</h3>
+    <ul>
+      <li>Relational model, SQL and schema design</li>
+      <li>Storage, pages and B+ tree indexes</li>
+      <li>Query processing and cost-based optimization; reading <code>EXPLAIN</code> plans</li>
+      <li>Transactions, isolation levels, locking and recovery</li>
+    </ul>
+  </div>
+  <div>
+    <h3>Beyond one server</h3>
+    <ul>
+      <li>NoSQL and document databases with MongoDB</li>
+      <li>Approximate query processing for live dashboards</li>
+      <li>Data for machine learning and analytics</li>
+      <li>Reading and presenting database research</li>
+    </ul>
+  </div>
+</div>
+
+<div class="section-head"><h2>Activities and assessment</h2></div>
+<table class="tbl">
+  <thead><tr><th>Activity</th><th>What students do</th><th>Material</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Indexing activity</strong></td><td>MapleMart's "My orders" page is slow on Black Friday. Students find out why with <code>EXPLAIN</code>, then add single, composite and covering indexes and measure a roughly hundredfold speedup, including when an index does not help and what it costs on writes.</td><td><a href="https://github.com/mdalmaruf/Database-Indexing">Database-Indexing</a></td></tr>
+    <tr><td><strong>NoSQL assignment</strong></td><td>Step-by-step MongoDB work in Compass and the shell, from documents and queries to aggregation pipelines.</td><td>Tutorial videos</td></tr>
+    <tr><td><strong>Running on your own machine</strong></td><td>Every submission shows the student's own name, ID and email in the output screenshots, so results come from their own setup.</td><td>All assignments</td></tr>
+    <tr><td><strong>Group project</strong></td><td>A research-style database project with a live demo, presented in week 13 and written up as an IEEE double-column paper.</td><td>Presentation and report</td></tr>
+  </tbody>
+</table>
+
+<figure class="figure-frame"><img src="{{ base_path }}/images/teaching/db-compare.png" alt="Without an index the query reads every page; with an index it reads three index pages and fifteen rows"><figcaption>From the indexing activity: without an index MySQL reads about 670 pages and sorts 15 matches; with <code>idx_cust_date</code> it reads three index pages and fifteen rows already in order.</figcaption></figure>

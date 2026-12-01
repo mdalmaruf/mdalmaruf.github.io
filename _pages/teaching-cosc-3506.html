@@ -1,0 +1,66 @@
+---
+title: "COSC 3506 Software Engineering"
+permalink: /teaching/cosc-3506/
+author_profile: true
+classes: wide
+---
+{% include base_path %}
+
+<div class="course-hero">
+  <img src="{{ base_path }}/images/teaching/skydrop.png" alt="SkyDrop drone delivery simulator, version 0.1">
+  <div>
+    <p class="kicker">Algoma University · Winter 2026 (W05) and Fall 2026 (F02) · Undergraduate</p>
+    <h2>A course built around one growing system</h2>
+    <p>Students begin with SkyDrop 0.1, a small drone delivery simulator that ships with bugs on purpose. Each week adds one software engineering practice to the same codebase, so by the end of term the class has taken a buggy prototype through requirements, design, testing, CI/CD, security and maintenance to version 1.0.</p>
+    <div class="meta-row"><span>Case study: SkyDrop</span><span>Java 17 + JUnit 5</span><span>Browser edition (Labs 1 and 2)</span><span>GitHub Actions</span></div>
+    <div class="btn-row"><a class="btn btn--primary" href="https://github.com/mdalmaruf/skydrop">Course repository</a><a class="btn btn--inverse" href="https://github.com/mdalmaruf/skydrop-testing-ci">Testing and CI tutorial</a></div>
+  </div>
+</div>
+
+<div class="split">
+  <div>
+    <h3>For students</h3>
+    <ul>
+      <li>Clone the repository and open <code>app/skydrop.html</code>; no install is needed for the first labs.</li>
+      <li>Click the map to place orders, press <em>Launch</em>, and watch the drone fly, recharge and avoid the no-fly zone.</li>
+      <li>Work in VS Code with Git from day one. Bug reports become GitHub issues; fixes become reviewed pull requests.</li>
+    </ul>
+  </div>
+  <div>
+    <h3>For instructors</h3>
+    <ul>
+      <li>Every version keeps a known list of seeded bugs, so labs are easy to mark and easy to reuse.</li>
+      <li>The roadmap can be shortened or reordered; each activity touches one practice.</li>
+      <li>The same codebase supports research: seeded-fault benchmarks, runtime monitors from requirements, and human versus AI debugging studies.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="section-head"><h2>Course track</h2></div>
+<table class="tbl">
+  <thead><tr><th>Week</th><th>Topic</th><th>Activity</th><th>Output in the repository</th></tr></thead>
+  <tbody>
+    <tr><td><span class="week">3</span></td><td>Project planning</td><td><strong>Lab 1: Debugging.</strong> Find and fix three seeded bugs and write bug reports.</td><td>GitHub issues; version 0.2</td></tr>
+    <tr><td><span class="week">4</span></td><td>Requirements</td><td><strong>Lab 2: Requirements discovery.</strong> Identify five functional and five non-functional requirements and check whether each is met.</td><td>Requirements evaluation table</td></tr>
+    <tr><td><span class="week">5</span></td><td>UML and design</td><td>Class diagram (Drone, Order, Map, Mission), state diagram (IDLE, FLYING, CRASHED) and a sequence diagram for placing an order.</td><td><code>docs/design/</code></td></tr>
+    <tr><td><span class="week">7</span></td><td>Architecture</td><td>Split the single page into model, view and controller files (MVC).</td><td><code>app/model.js</code>, <code>view.js</code>, <code>controller.js</code></td></tr>
+    <tr><td><span class="week">8</span></td><td>Clean code and Git</td><td>Feature branches, pull requests and peer code review.</td><td>Reviewed pull requests</td></tr>
+    <tr><td><span class="week">9</span></td><td>Testing</td><td><strong>Lab 3: Feature development and unit testing.</strong> JUnit tests with boundary values, then a new requirement written test first.</td><td><code>skydrop-java/src/test/</code></td></tr>
+    <tr><td><span class="week">10</span></td><td>CI/CD</td><td>GitHub Actions runs the tests on every push; status badge in the README.</td><td><code>.github/workflows/</code></td></tr>
+    <tr><td><span class="week">11</span></td><td>Security</td><td>Validate all order input and discuss what changes if orders arrive from a network API.</td><td>Input validation and tests</td></tr>
+    <tr><td><span class="week">12</span></td><td>Maintenance</td><td>Path planning around the no-fly zone, a second drone, refactoring.</td><td>Version 1.0</td></tr>
+    <tr><td><span class="week">13</span></td><td>AI-assisted SE</td><td>Ask an AI tool to implement a feature, then review, test and document what it got wrong.</td><td>Review report</td></tr>
+  </tbody>
+</table>
+
+<div class="section-head"><h2>Labs</h2></div>
+<table class="tbl">
+  <thead><tr><th>Lab</th><th>What students do</th><th>Needs</th><th>Guide</th></tr></thead>
+  <tbody>
+    <tr><td><strong>1</strong></td><td>Debugging and bug reports on the browser edition</td><td>A web browser, VS Code</td><td><a href="https://github.com/mdalmaruf/skydrop/tree/main/labs/lab01-debugging">lab01-debugging</a></td></tr>
+    <tr><td><strong>2</strong></td><td>Requirements discovery and validation</td><td>A web browser</td><td><a href="https://github.com/mdalmaruf/skydrop/tree/main/labs/lab02-requirements">lab02-requirements</a></td></tr>
+    <tr><td><strong>3</strong></td><td>Feature development and unit testing in the Java edition</td><td>JDK 17, VS Code Java pack</td><td><a href="https://github.com/mdalmaruf/skydrop/tree/main/labs/lab03-unit-testing">lab03-unit-testing</a></td></tr>
+    <tr><td><strong>CI</strong></td><td>Unit tests, coverage, pull requests and GitHub Actions on SkyDrop delivery rules</td><td>JDK 17, Git</td><td><a href="https://github.com/mdalmaruf/skydrop-testing-ci">skydrop-testing-ci</a></td></tr>
+  </tbody>
+</table>
+<p style="font-size:.85em;color:#5b6775">More labs are added during the term. Any study that uses student work needs research ethics approval and student consent before data collection.</p>

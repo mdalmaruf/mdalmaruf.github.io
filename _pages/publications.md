@@ -27,7 +27,7 @@ ACM SIGBED International Conference on Embedded Software (EMSOFT), RALEIGH, NC, 
 
 ### [FeaMod: Enhancing Modularity, Adaptability and Code Reuse in Embedded Software Development](#)
 **Md Al Maruf, Akramul Azim, Nitin Auluck, Mansi Sahi**   
-IEEE 25th International Conference on Information Reuse and Integration (IRI), San Jose, CA, USA,
+IEEE 25th International Conference on Information Reuse and Integration (IRI), San Jose, CA, USA, **(Best Paper Award)**<br>
 August, 2024
 
 ### [Optimizing DNN Training with Pipeline Model Parallelism for Enhanced Performance in Embedded Systems](#)
