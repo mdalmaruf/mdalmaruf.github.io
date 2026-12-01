@@ -5,6 +5,17 @@
     <img class="sq__img" src="/images/game/chipmunk.svg" alt="A friendly squirrel">
   </div>
   <button type="button" class="sq__close" id="sq-close" aria-label="Send the squirrel home">×</button>
+  <button type="button" class="sq__story-btn" id="sq-story-btn" aria-label="Read the squirrel's story" title="My story"><img src="/images/game/open-book.svg" alt=""></button>
+</div>
+<div class="sq-story" id="sq-story" role="dialog" aria-label="The squirrel's story" hidden>
+  <div class="sq-story__scene" id="sq-scene"></div>
+  <p class="sq-story__text" id="sq-text"></p>
+  <div class="sq-story__bar">
+    <div class="sq-story__dots" id="sq-dots"></div>
+    <button type="button" class="sq-story__btn" id="sq-prev">Back</button>
+    <button type="button" class="sq-story__btn sq-story__btn--main" id="sq-next">Next</button>
+    <button type="button" class="sq-story__x" id="sq-story-x" aria-label="Close the story">×</button>
+  </div>
 </div>
 <div class="sq__count" id="sq-count" hidden><img src="/images/game/chestnut.svg" alt=""> <span>0</span></div>
 
@@ -99,7 +110,7 @@
     chirp(false); nextAct()();
   }
   document.addEventListener('click', function (e) {
-    if (e.target.closest('a,button,input,textarea,select,video,label,canvas,figure,table,[role=button],.lightbox,.sq,.sq__nut,.sq__count')) return;
+    if (e.target.closest('a,button,input,textarea,select,video,label,canvas,figure,table,[role=button],.lightbox,.sq,.sq__nut,.sq__count,.sq-story')) return;
     if (asleep) { say('Zzz... (click me to wake me up)'); return; }
     var now = Date.now(); clicks = clicks.filter(function (t) { return now - t < 2000; }); clicks.push(now);
     if (clicks.length >= 5) { clicks = []; showProp('face-with-spiral-eyes', 'on-face'); anim('do-spin', 900); say(pick(['Too many clicks! 429: Rate limited.', 'Whoa, slow down! My CPU is a walnut.'])); setTimeout(hideProp, 2000); return; }
@@ -114,13 +125,56 @@
     goTo(40 + Math.random() * (window.innerWidth - 120), 120 + Math.random() * (window.innerHeight - 240));
   });
   document.getElementById('sq-close').addEventListener('click', function (e) {
-    e.stopPropagation(); say('Bye! See you next visit.', 1200); sq.classList.add('is-leaving');
+    e.stopPropagation(); closeStory(); say('Bye! See you next visit.', 1200); sq.classList.add('is-leaving');
     try { sessionStorage.setItem('sqHome', '1'); } catch (er) {}
     setTimeout(function () { sq.remove(); counter.remove(); }, 900);
   });
+
+  // ---- one-click life story ----
+  var STORY = [
+    { sky: ['#bfe6ff', '#e8f7ff'], ground: '#86d36b', items: [['sun', 82, 70, 46, 'spin'], ['deciduous-tree', 10, 22, 70], ['evergreen-tree', 26, 22, 54], ['sunflower', 60, 20, 34], ['tulip', 70, 20, 28], ['herb', 46, 18, 26]], sq: [20, 'walk'],
+      text: 'Once upon a time, I lived where snow never fell. Just green fields, as far as I could hop.' },
+    { sky: ['#bfe6ff', '#eafaff'], ground: '#86d36b', water: true, items: [['sun', 12, 72, 40], ['fishing-pole', 56, 34, 50], ['tropical-fish', 78, 12, 34, 'jump'], ['fish', 90, 8, 28, 'jump2']], sq: [44, ''],
+      text: 'Every day I walked through the fields to my favourite spot. I loved fishing.' },
+    { sky: ['#ffe8c7', '#fff6e6'], ground: '#8fd877', items: [['busts-in-silhouette', 18, 22, 58], ['people-hugging', 70, 22, 58], ['red-heart', 48, 64, 30, 'bob']], sq: [44, 'hop'],
+      text: 'Friends were always around. Life was warm and green.' },
+    { sky: ['#dbe7f5', '#f3f7fc'], ground: '#a7c79a', items: [['luggage', 30, 20, 46], ['package', 62, 20, 40], ['airplane', -10, 66, 46, 'fly']], sq: [46, 'hop'],
+      text: 'Then life, and a little social pressure, said: time to move. So I packed my bags.' },
+    { sky: ['#b9d3ea', '#e9f2fa'], ground: '#f4f8fc', snow: 30, items: [['snowman', 74, 20, 62], ['evergreen-tree', 12, 22, 60], ['evergreen-tree', 24, 22, 44], ['scarf', 47, 30, 24]], sq: [44, 'hop'],
+      text: 'I landed on a snowy island. And guess what? I love the snow!' },
+    { sky: ['#9fb4c8', '#d9e3ec'], ground: '#eef3f8', snow: 18, items: [['bust-in-silhouette', 84, 26, 30, 'fade'], ['fallen-leaf', 62, 30, 26, 'fall'], ['balance-scale', 22, 24, 48]], sq: [46, ''],
+      text: 'Over time, I lost touch with old friends. Every choice has a trade-off.' },
+    { sky: ['#8ea6bd', '#cfdbe6'], ground: '#f8fbfd', snow: 60, items: [['eyes', 52, 44, 30, 'bob'], ['busts-in-silhouette', 82, 22, 44], ['house', 12, 22, 58], ['gloves', 34, 22, 26]], sq: [44, 'peek'],
+      text: 'So I chose not to hide. That\'s why you\'ll find me out even in heavy snow, checking what everyone is up to. :D' }
+  ];
+  var storyEl = document.getElementById('sq-story'), sceneEl = document.getElementById('sq-scene'), textEl = document.getElementById('sq-text'), dotsEl = document.getElementById('sq-dots');
+  var nextBtn = document.getElementById('sq-next'), prevBtn = document.getElementById('sq-prev'), si = 0, autoT = null, manual = false;
+  document.body.appendChild(storyEl);
+  STORY.forEach(function (_, i) { var d = document.createElement('span'); dotsEl.appendChild(d); });
+  function renderScene(i) {
+    var sc = STORY[i], h = '';
+    h += '<div class="sq-story__sky" style="background:linear-gradient(' + sc.sky[0] + ',' + sc.sky[1] + ')"></div>';
+    if (sc.water) h += '<div class="sq-story__water"></div>';
+    h += '<div class="sq-story__ground" style="background:' + sc.ground + '"></div>';
+    sc.items.forEach(function (it) { h += '<img class="sq-story__it ' + (it[4] || '') + '" src="' + G + it[0] + '.svg" alt="" style="left:' + it[1] + '%;bottom:' + it[2] + '%;width:' + it[3] + 'px;height:' + it[3] + 'px">'; });
+    h += '<img class="sq-story__sq ' + sc.sq[1] + '" src="' + G + 'chipmunk.svg" alt="" style="left:' + sc.sq[0] + '%">';
+    if (sc.snow) { for (var k = 0; k < sc.snow; k++) h += '<i class="sq-story__flake" style="left:' + (Math.random() * 100) + '%;animation-delay:-' + (Math.random() * 6).toFixed(2) + 's;animation-duration:' + (3 + Math.random() * 4).toFixed(2) + 's;width:' + (3 + Math.random() * 5).toFixed(1) + 'px"></i>'; }
+    sceneEl.innerHTML = h; textEl.textContent = sc.text;
+    [].forEach.call(dotsEl.children, function (d, k) { d.className = k === i ? 'on' : ''; });
+    prevBtn.disabled = i === 0; nextBtn.textContent = i === STORY.length - 1 ? 'Replay' : 'Next';
+  }
+  function autoNext() { clearTimeout(autoT); if (manual || storyEl.hidden) return; autoT = setTimeout(function () { if (si < STORY.length - 1) { si++; renderScene(si); autoNext(); } }, 5200); }
+  function openStory() { si = 0; manual = false; storyEl.hidden = false; renderScene(0); autoNext(); anim('do-jump', 600); say('Here is my story...', 1800); }
+  function closeStory() { clearTimeout(autoT); storyEl.hidden = true; }
+  document.getElementById('sq-story-btn').addEventListener('click', function (e) { e.stopPropagation(); openStory(); });
+  nextBtn.addEventListener('click', function (e) { e.stopPropagation(); manual = true; clearTimeout(autoT); if (si === STORY.length - 1) { si = 0; manual = false; renderScene(0); autoNext(); } else { si++; renderScene(si); } });
+  prevBtn.addEventListener('click', function (e) { e.stopPropagation(); manual = true; clearTimeout(autoT); if (si > 0) { si--; renderScene(si); } });
+  document.getElementById('sq-story-x').addEventListener('click', function (e) { e.stopPropagation(); closeStory(); });
+  storyEl.addEventListener('click', function (e) { e.stopPropagation(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !storyEl.hidden) closeStory(); });
   window.addEventListener('resize', function () { if (atHome) stick(); else place(Math.min(x, document.documentElement.clientWidth - 80), y, 0); });
   window.addEventListener('load', function () { if (!busy && total === 0) home(); });
   var greeted = false; try { greeted = sessionStorage.getItem('sqGreeted') === '1'; sessionStorage.setItem('sqGreeted', '1'); } catch (e) {}
-  setTimeout(function () { anim('do-jump', 600); if (!greeted) say('Hi! Click anywhere on the page and I\'ll come over.', 4200); }, 1200);
+  setTimeout(function () { anim('do-jump', 600); if (!greeted) say('Hi! Click anywhere on the page and I\'ll come over. Tap the book for my story.', 5200); }, 1200);
 })();
 </script>
