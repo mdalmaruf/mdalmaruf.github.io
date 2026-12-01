@@ -16,16 +16,16 @@ classes: wide
 
 <h2 class="plain-h2">Focus areas</h2>
 <ul class="chip-nav">
-  <li><a href="#embedded-systems"><img src="{{ base_path }}/images/icons/circuit.svg" alt="">Designing and developing embedded systems</a></li>
-  <li><a href="#ai-agents"><img src="{{ base_path }}/images/icons/robot.svg" alt="">AI agents for autonomous cyber-physical systems</a></li>
-  <li><a href="#federated-learning"><img src="{{ base_path }}/images/icons/brain.svg" alt="">Federated and distributed edge learning</a></li>
-  <li><a href="#ota-updates"><img src="{{ base_path }}/images/icons/satellite-antenna.svg" alt="">Over-the-air software updates</a></li>
-  <li><a href="#software-vulnerabilities"><img src="{{ base_path }}/images/icons/shield.svg" alt="">Software vulnerabilities in cyber-physical systems</a></li>
-  <li><a href="#testing-automation"><img src="{{ base_path }}/images/icons/test-tube.svg" alt="">Software testing and automation</a></li>
+  <li><a href="#embedded-systems">Designing and developing embedded systems</a></li>
+  <li><a href="#ai-agents">AI agents for autonomous cyber-physical systems</a></li>
+  <li><a href="#federated-learning">Federated and distributed edge learning</a></li>
+  <li><a href="#ota-updates">Over-the-air software updates</a></li>
+  <li><a href="#software-vulnerabilities">Software vulnerabilities in cyber-physical systems</a></li>
+  <li><a href="#testing-automation">Software testing and automation</a></li>
 </ul>
 
 <section class="area" id="embedded-systems">
-  <div class="area__head"><img src="{{ base_path }}/images/icons/circuit.svg" alt=""><h2>Designing and developing embedded systems</h2></div>
+  <div class="area__head"><h2>Designing and developing embedded systems</h2></div>
   <figure class="figure-frame"><img src="{{ base_path }}/images/research/embedded.svg" alt="A microcontroller board connected to a camera, IMU, motor driver, CAN bus, power and wireless, with the firmware stack below"></figure>
 <p>An embedded controller runs sensing, control and communication on one microcontroller, under one real-time operating system, with fixed deadlines. A new sensor driver or a heavier control task can quietly break timing somewhere else, and code written for one product is often copied by hand into the next. My work makes these systems easier to design, reuse and verify.</p>
 <p><strong>Feature-based reuse.</strong> Much embedded code is reused without documentation. We recover features and requirements from existing code with topic modeling [<a href="#ref-2">2</a>], identify reusable functions [<a href="#ref-3">3</a>], and turn them into modular feature models with the FeaMod tool [<a href="#ref-1">1</a>].</p>
@@ -35,7 +35,7 @@ classes: wide
 </section>
 
 <section class="area" id="ai-agents">
-  <div class="area__head"><img src="{{ base_path }}/images/icons/robot.svg" alt=""><h2>AI agents for autonomous cyber-physical systems</h2></div>
+  <div class="area__head"><h2>AI agents for autonomous cyber-physical systems</h2></div>
   <figure class="figure-frame"><img src="{{ base_path }}/images/research/agents.svg" alt="An autonomous drone flying toward a tunnel, with a perceive, plan, check and act loop"></figure>
 <p>AI agents can plan a mission, call tools and recover from surprises, but a drone inside a pipe or tunnel has no network, a small battery and only milliseconds for each decision. We study agents that run on board and whose every action passes a runtime safety check before it reaches the motors.</p>
 <p><strong>Onboard autonomy.</strong> The current focus is GPS-denied inspection: a drone that explores an unknown underground space with no link to a base station, records what it finds and returns safely, using only the computer it carries. This builds on our work on safe online learning and inference at the edge [<a href="#ref-8">8</a>] and on cognitive computing for CPS [<a href="#ref-9">9</a>].</p>
@@ -45,7 +45,7 @@ classes: wide
 </section>
 
 <section class="area" id="federated-learning">
-  <div class="area__head"><img src="{{ base_path }}/images/icons/brain.svg" alt=""><h2>Federated and distributed edge learning</h2></div>
+  <div class="area__head"><h2>Federated and distributed edge learning</h2></div>
   <figure class="figure-frame"><img src="{{ base_path }}/images/research/federated.svg" alt="Vehicles, drones and IoT gateways training locally and sharing model updates with an aggregation server"></figure>
 <p>Deep models are often too large for one embedded device, and the data they learn from often cannot leave it. This research decides which part of a model runs where, and how training and inference stay fast and safe when resources and links change.</p>
 <p><strong>Parallel training and partitioning.</strong> We train deep networks across several small processors with pipeline model parallelism [<a href="#ref-11">11</a>] and split models between device and edge for faster inference [<a href="#ref-13">13</a>, <a href="#ref-14">14</a>].</p>
@@ -55,7 +55,7 @@ classes: wide
 </section>
 
 <section class="area" id="ota-updates">
-  <div class="area__head"><img src="{{ base_path }}/images/icons/satellite-antenna.svg" alt=""><h2>Over-the-air software updates</h2></div>
+  <div class="area__head"><h2>Over-the-air software updates</h2></div>
   <figure class="figure-frame"><img src="{{ base_path }}/images/research/ota.svg" alt="Street map of downtown Brampton with three cell towers acting as fog nodes and cars receiving update chunks"><figcaption>Illustrative map around Queen St and Main St in Brampton. Each tower is a fog node; cars fetch update chunks from the nearest one and hand over as they drive.</figcaption></figure>
 <p>Vehicles now receive safety fixes and new features over the air. Sending every update from the cloud is slow, while keeping many roadside fog nodes switched on wastes resources. We predict communication delay from traffic patterns and signal data, and use the prediction to decide how many fog nodes to activate and where.</p>
 <p><strong>Fog-assisted delivery.</strong> Early work showed that fog computing shortens update time for smart vehicles [<a href="#ref-17">17</a>] and that fog nodes can be allocated efficiently from regional traffic [<a href="#ref-16">16</a>]. Using transfer learning to predict delay across regions and networks, our approach increased reserve fog resources by 26.57% on average and reduced OTA update time by 5.34% [<a href="#ref-15">15</a>].</p>
@@ -64,7 +64,7 @@ classes: wide
 </section>
 
 <section class="area" id="software-vulnerabilities">
-  <div class="area__head"><img src="{{ base_path }}/images/icons/shield.svg" alt=""><h2>Software vulnerabilities in cyber-physical systems</h2></div>
+  <div class="area__head"><h2>Software vulnerabilities in cyber-physical systems</h2></div>
   <figure class="figure-frame"><img src="{{ base_path }}/images/research/vulnerability.svg" alt="A CI/CD pipeline that scores findings by exploitability, and a deployed vehicle that detects CAN bus anomalies and recovers"></figure>
 <p>Static analysis tools report many findings on embedded code, and a team cannot fix all of them before a release. On a cyber-physical system the useful question is whether a finding can be reached and whether it can push the system past a timing, memory or safety limit.</p>
 <p><strong>Constraint-aware exploitability.</strong> ConstraintGuard scores findings against the physical and timing constraints of the target, uses the score as a release gate, and pairs it with anomaly detection and recovery on the deployed system [<a href="#ref-18">18</a>].</p>
@@ -74,7 +74,7 @@ classes: wide
 </section>
 
 <section class="area" id="testing-automation">
-  <div class="area__head"><img src="{{ base_path }}/images/icons/test-tube.svg" alt=""><h2>Software testing and automation</h2></div>
+  <div class="area__head"><h2>Software testing and automation</h2></div>
   <figure class="figure-frame"><img src="{{ base_path }}/images/research/testing.svg" alt="An instrument rack wired to an ECU, a CAN interface and a test workstation, with a CI pipeline of passing checks"></figure>
 <p>Embedded teams often test late and by hand because the real hardware is scarce. ESOps brings agile practice to embedded development: every commit is built, unit tested, run against a simulated plant, and finally exercised on the target board in a hardware-in-the-loop rig [<a href="#ref-20">20</a>].</p>
 <p><strong>Functional testing of vehicle networks.</strong> We generate and check functional tests for automotive CAN communication alongside anomaly detection [<a href="#ref-19">19</a>].</p>

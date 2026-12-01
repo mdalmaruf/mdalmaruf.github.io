@@ -27,7 +27,7 @@ permalink: /cv/
 
 - **MASc., Electrical and Computer Engineering [2017 - 2019]**
   - Ontario Tech University, Canada
-  - Thesis: Design automation & QoS requirements preservation for multiprocessor embedded systems [🔗](https://ir.library.ontariotechu.ca/handle/10155/1064)
+  - Thesis: Design automation & QoS requirements preservation for multiprocessor embedded systems [link](https://ir.library.ontariotechu.ca/handle/10155/1064)
   - Research Area: Task Scheduling, Parallel Computing and Embedded Systems
 
 - **B.Sc., Computer Science and Engineering [2009 - 2013]**
@@ -44,7 +44,7 @@ permalink: /cv/
 The sections below are hidden to keep the CV short.
 To show any of them again, move it above this comment block.
 
-## 💼 Employment
+## Employment
 - **Algoma University, Assistant Professor (Tenure-Track), Computer Science and Mathematics [May 2025 - Present]**
   - Teaching: Algorithms and Data Structures, Deep Learning
     
@@ -82,17 +82,17 @@ To show any of them again, move it above this comment block.
   - Worked in creating APIs for Blood Donor Management System (PHP, Laravel)
   - Worked in developing [viigii](https://dribbble.com/tags/viigii) - A Virtual Gifting System for eCommerce Platform (Ruby on Rails)
 
-## 🔬 Research & Development Projects
+## Research & Development Projects
 
-* **A Feature and Requirement Extraction Tool for Improving Embedded Software Reuse** [🔗](https://github.com/mdalmaruf/Feature-and-Requirements-Extraction.git)
+* **A Feature and Requirement Extraction Tool for Improving Embedded Software Reuse** [link](https://github.com/mdalmaruf/Feature-and-Requirements-Extraction.git)
   - Extracted features and requirements of embedded systems from GitHub repositories.
   - Utilized NLP techniques: BERT (CodeBERT), TF-IDF, Topic Modeling.
 
-* **A Framework for Over-the-Air (OTA) Software Update** [🔗](https://github.com/mdalmaruf/OTA-Update.git)
+* **A Framework for Over-the-Air (OTA) Software Update** [link](https://github.com/mdalmaruf/OTA-Update.git)
   - Integrated Uptane framework within Fog Computing for faster and secure updates.
   - Leveraged Transfer Learning for communication latency analysis.
 
-* **Real-Time Aircraft Landing Detection Application** [🔗](https://github.com/mdalmaruf/AircraftLandingDetection.git)
+* **Real-Time Aircraft Landing Detection Application** [link](https://github.com/mdalmaruf/AircraftLandingDetection.git)
   - Real-time anomaly detection for safer aircraft landings.
   - Preprocessed ping station (YOW Airport Runway) raw data of aircraft landing events.
   - Developed online ML model training web application using PHP-ML.
@@ -101,19 +101,19 @@ To show any of them again, move it above this comment block.
 * **A Machine Learning Model Parallelism Tool**
   - Boost machine learning computation through model parallelism.
   - Employed algorithms: CNN, AlexNet, SVM, RF.
-  - Utilized TensorFlow, CUDA and OpenMP for parallel computation. [🔗](https://github.com/mdalmaruf/ParallelComputingOpenMP.git)
+  - Utilized TensorFlow, CUDA and OpenMP for parallel computation. [link](https://github.com/mdalmaruf/ParallelComputingOpenMP.git)
   - Tasks Scheduling using EDF and RM.
 
 * **Anomaly Detection Tool**
   - Analyzed Automotive Communication Bus (LIN, CAN, FlexRay).
   - Developed an Anomaly Detection framework for Automotive CAN bus networks.
 
-* **A Mushroom Supply and Demand Prediction Application** [🔗](https://mushroom.rtemsoft.com/)
+* **A Mushroom Supply and Demand Prediction Application** [link](https://mushroom.rtemsoft.com/)
   - Developed a dashboard for Greenwood farm Management using Laravel and MySQL.
   - The application handles different sales orders and real-time data monitoring.
   - Predicted future demand based on historical sales data using Neural Networks.
 
-* **WellTravel: A Flight Schedule Provider and Online Booking System** [🔗](https://www.welltravel.com/)
+* **WellTravel: A Flight Schedule Provider and Online Booking System** [link](https://www.welltravel.com/)
   - Contributed developing a flight Schedule Provider which consumes APIs from different GDS flight provider.
   - Integrated GDS flight APIs for flight schedules, rental car bookings, and hotel reservations.
   - Language: Ruby on Rails, HTML CSS, Bootstrap; Database: PostgreSQL; API: SOAP, REST.
@@ -122,18 +122,18 @@ To show any of them again, move it above this comment block.
   - A Machine Learning-based Test Case Prioritization for Embedded Applications.
   - Continuous Integration/Continuous Delivery (CI/CD) using Jenkins.
 
-* **Finding Medical Experts on Twitter** [🔗](https://github.com/mdalmaruf/Data-mining-Finding-Medical-Experts-in-Twitter)
+* **Finding Medical Experts on Twitter** [link](https://github.com/mdalmaruf/Data-mining-Finding-Medical-Experts-in-Twitter)
   - Utilized Twitter's API for data extraction, processing over 10,000 tweets daily.
   - Employed NLP techniques to filter and categorize tweets, achieving a classification accuracy of 92%.
   - Tools and technologies used: Python, Scikit-Learn, Pandas, Tweepy, and Flask.
 
-* **Plant Leaf Classification using Convolutional Neural Network** [🔗](https://github.com/mdalmaruf/Plant-Leaf-Classification-using-Convolutional-Neural-Network)
+* **Plant Leaf Classification using Convolutional Neural Network** [link](https://github.com/mdalmaruf/Plant-Leaf-Classification-using-Convolutional-Neural-Network)
   - Classify Plant Leaf Images across 99 species using CNN.
   - Used a Kaggle Dataset comprising 1,584 images for training and validation.
   - Initiated with a Keras Sequential CNN model, achieving 97% training accuracy.
 
  
-## ⚙️ Development Skills
+## Development Skills
 <div style="display: flex; justify-content: space-between;">
     <div style="flex: 1;">
         <h3>Programming Languages:</h3>
@@ -184,11 +184,11 @@ To show any of them again, move it above this comment block.
 
 
 
-## 📚 Publications
+## Publications
 
 See my work on [Google Scholar](https://scholar.google.com/citations?user=RbU1B7QAAAAJ&hl=en)
 
-## 📖 Academic Courses
+## Academic Courses
 
 * **Completed Courses:**
   * Advance Topic in High Performance Computing (Machine Learning)
@@ -197,7 +197,7 @@ See my work on [Google Scholar](https://scholar.google.com/citations?user=RbU1B7
   * Advance Optimization
   * Intelligent Control Systems
 
-## 🏅Awards & Scholarships
+## Awards & Scholarships
 
 * Received the Best Paper Award at the IEEE 25th International Conference on Information Reuse and Integration for Data Science (IRI), San Jose, CA, USA, 2024
 * Received SIGBED Student Travel Grants for CPS-IoT Week, San Antonio, TX, USA, 2023
@@ -212,7 +212,7 @@ See my work on [Google Scholar](https://scholar.google.com/citations?user=RbU1B7
 * Recipient of the Rajshahi Education Board SSC Scholarship in 2007
 * Recipient of Government Scholarship (Talent Pool) at class Eight in 2005 
 
-## 🎨 Extra-Curricular Activities
+## Extra-Curricular Activities
 * Attended FEAS Research Day at Ontario Tech University and Presented RTEMSOFT Lab Research, 2023
 * Contributed as a Volunteer at ICCPS Conference, Texas, USA, 2023 
 * Presented Conference Paper at International Conference on Cyber-Physical Systems (ICCPS), Texas, 2023
@@ -223,7 +223,7 @@ See my work on [Google Scholar](https://scholar.google.com/citations?user=RbU1B7
 * Organizing Committee Member of “AB Bank IUT ICT Fest 2013” in IUT
 
 
-## 📞 Contact
+## Contact
 
 
 
