@@ -6,7 +6,7 @@ order: 5
 thumb: "/images/teaching/skydrop.png"
 tag: "SE education"
 summary: "A drone delivery simulator with seeded bugs that students grow through a term, and a small benchmark for AI-assisted debugging of CPS code."
-excerpt: "A drone delivery simulator used in COSC-3506 and as a seeded-fault benchmark."
+excerpt: "A drone delivery simulator used in COSC 3506 and as a seeded-fault benchmark."
 ---
 
 <figure class='project-media'><img src='/images/teaching/skydrop.png' alt='SkyDrop drone delivery simulator'><figcaption>SkyDrop 0.1: place orders on the map, launch, and watch the drone respect range and the no-fly zone</figcaption></figure>
@@ -17,7 +17,7 @@ SkyDrop has the main parts of a cyber-physical system in a few hundred lines: a 
 
 ## In the classroom
 
-Students in [COSC-3506 Software Engineering](/teaching/cosc-3506/) start from a buggy version 0.1 and add one practice each week: debugging, requirements, UML, MVC architecture, code review, unit testing, CI/CD, security and maintenance.
+Students in [COSC 3506 Software Engineering](/teaching/cosc-3506/) start from a buggy version 0.1 and add one practice each week: debugging, requirements, UML, MVC architecture, code review, unit testing, CI/CD, security and maintenance.
 
 ## Research directions
 

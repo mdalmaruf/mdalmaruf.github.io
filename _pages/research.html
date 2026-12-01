@@ -6,184 +6,82 @@ classes: wide
 ---
 {% include base_path %}
 
-<p class="lead">Software now decides how cars brake, how drones fly and how power flows through a grid. My research asks how to build that software so it stays correct, on time, secure and updatable on the small, constrained computers where it actually runs. The work combines systems engineering with machine learning, and every idea is tested on hardware, in simulation, or on real data before it is called a result.</p>
+<h4 class="hero-statement">Embedded intelligent software systems: software that senses, learns and acts on the small computers inside vehicles, drones, robots and power systems.</h4>
+<p class="lead">Software now decides how cars brake, how drones fly and how power flows through a grid. My research asks how to build that software so it stays correct, on time, secure and updatable on the constrained computers where it actually runs. The work combines systems engineering with machine learning, and each idea is tested on hardware, in simulation or on real data.</p>
 
 <figure class="figure-frame">
   <img src="{{ base_path }}/images/research/overview.svg" alt="Six connected research areas around dependable intelligent cyber-physical systems">
   <figcaption>The six areas form one loop around a deployed cyber-physical system: the embedded platform, the intelligence that runs on it, the way it learns and is updated, and the evidence that it remains secure and correct.</figcaption>
 </figure>
 
+<h2 class="plain-h2">Focus areas</h2>
 <ul class="chip-nav">
-  <li><a href="#embedded-systems"><img src="{{ base_path }}/images/icons/circuit.svg" alt="">Embedded systems</a></li>
-  <li><a href="#ai-agents"><img src="{{ base_path }}/images/icons/robot.svg" alt="">AI agents for CPS</a></li>
-  <li><a href="#federated-learning"><img src="{{ base_path }}/images/icons/brain.svg" alt="">Federated and edge learning</a></li>
-  <li><a href="#ota-updates"><img src="{{ base_path }}/images/icons/satellite-antenna.svg" alt="">OTA software updates</a></li>
-  <li><a href="#software-vulnerabilities"><img src="{{ base_path }}/images/icons/shield.svg" alt="">Software vulnerabilities</a></li>
-  <li><a href="#testing-automation"><img src="{{ base_path }}/images/icons/test-tube.svg" alt="">Testing and automation</a></li>
+  <li><a href="#embedded-systems"><img src="{{ base_path }}/images/icons/circuit.svg" alt="">Designing and developing embedded systems</a></li>
+  <li><a href="#ai-agents"><img src="{{ base_path }}/images/icons/robot.svg" alt="">AI agents for autonomous cyber-physical systems</a></li>
+  <li><a href="#federated-learning"><img src="{{ base_path }}/images/icons/brain.svg" alt="">Federated and distributed edge learning</a></li>
+  <li><a href="#ota-updates"><img src="{{ base_path }}/images/icons/satellite-antenna.svg" alt="">Over-the-air software updates</a></li>
+  <li><a href="#software-vulnerabilities"><img src="{{ base_path }}/images/icons/shield.svg" alt="">Software vulnerabilities in cyber-physical systems</a></li>
+  <li><a href="#testing-automation"><img src="{{ base_path }}/images/icons/test-tube.svg" alt="">Software testing and automation</a></li>
 </ul>
 
 <section class="area" id="embedded-systems">
-  <div class="area__head"><img src="{{ base_path }}/images/icons/circuit.svg" alt=""><div><h2>Designing and developing embedded systems</h2><p>Real-time firmware, timing, calibration and feature-based reuse</p></div></div>
+  <div class="area__head"><img src="{{ base_path }}/images/icons/circuit.svg" alt=""><h2>Designing and developing embedded systems</h2></div>
   <figure class="figure-frame"><img src="{{ base_path }}/images/research/embedded.svg" alt="A microcontroller board connected to a camera, IMU, motor driver, CAN bus, power and wireless, with the firmware stack below"></figure>
-  <p>An embedded controller runs sensing, control and communication on one microcontroller, under one real-time operating system, with fixed deadlines. Small changes such as a new sensor driver or a heavier control task can break timing elsewhere. My work makes these systems easier to design, reuse and verify.</p>
-  <div class="two-col">
-    <div>
-      <h4>What we study</h4>
-      <ul>
-        <li><strong>Feature-based reuse:</strong> recovering features and requirements from legacy embedded code with topic modeling, and turning them into reusable modules (FeaMod).</li>
-        <li><strong>Timing and mixed criticality:</strong> keeping high-criticality tasks on time when the system is overloaded.</li>
-        <li><strong>Self-calibration:</strong> software-based monitoring that keeps measurement units accurate in the field.</li>
-        <li><strong>Design automation:</strong> mapping applications onto multiprocessor platforms without losing their requirements.</li>
-      </ul>
-    </div>
-    <div>
-      <h4>Related publications</h4>
-      <ul class="pub-list">
-        <li>FeaMod: enhancing modularity, adaptability and code reuse in embedded software development. <em>IEEE IRI</em>, 2024. <span class="status">Best Paper Award</span></li>
-        <li>Automated features and requirements identification for improving CPS software reuse using topic modeling. <em>ACM/IEEE ICCPS</em>, 2023.</li>
-        <li>Facilitating reuse of functions in embedded software. <em>IEEE Access</em>, 2022.</li>
-        <li>Requirements-preserving design automation for multiprocessor embedded system applications. <em>J. Ambient Intelligence and Humanized Computing</em>, 2020.</li>
-        <li>Extending resources for avoiding overloads of mixed-criticality tasks in cyber-physical systems. <em>IET Cyber-Physical Systems</em>, 2019.</li>
-        <li>A software-based calibration approach to increase the robustness of embedded systems. <em>Int. J. Embedded Systems</em>, 2019.</li>
-      </ul>
-    </div>
-  </div>
+<p>An embedded controller runs sensing, control and communication on one microcontroller, under one real-time operating system, with fixed deadlines. A new sensor driver or a heavier control task can quietly break timing somewhere else, and code written for one product is often copied by hand into the next. My work makes these systems easier to design, reuse and verify.</p>
+<p><strong>Feature-based reuse.</strong> Much embedded code is reused without documentation. We recover features and requirements from existing code with topic modeling [<a href="#ref-2">2</a>], identify reusable functions [<a href="#ref-3">3</a>], and turn them into modular feature models with the FeaMod tool [<a href="#ref-1">1</a>].</p>
+<p><strong>Timing and calibration.</strong> Earlier work kept high-criticality tasks on time when a cyber-physical system is overloaded [<a href="#ref-5">5</a>], mapped applications onto multiprocessor platforms without losing their requirements [<a href="#ref-4">4</a>], and used software monitoring to keep measurement units calibrated in the field [<a href="#ref-6">6</a>, <a href="#ref-7">7</a>].</p>
+<p class="pub-label"><strong>Publications:</strong></p>
+<ul class="ref-list"><li><span class="ref-n">[1]</span> <strong>M. A. Maruf</strong>, A. Azim, N. Auluck, M. Sahi. FeaMod: enhancing modularity, adaptability and code reuse in embedded software development. <strong>IEEE IRI</strong>, 2024.</li><li><span class="ref-n">[2]</span> <strong>M. A. Maruf</strong>, A. Azim. Automated features and requirements identification for improving CPS software reuse using topic modeling. <strong>ACM/IEEE ICCPS</strong>, 2023.</li><li><span class="ref-n">[3]</span> <strong>M. A. Maruf</strong>, A. Azim, O. Alam. Facilitating reuse of functions in embedded software. <strong>IEEE Access</strong>, 2022.</li><li><span class="ref-n">[4]</span> <strong>M. A. Maruf</strong>, A. Azim. Requirements-preserving design automation for multiprocessor embedded system applications. <strong>Journal of Ambient Intelligence and Humanized Computing</strong>, 2020.</li><li><span class="ref-n">[5]</span> <strong>M. A. Maruf</strong>, A. Azim. Extending resources for avoiding overloads of mixed-criticality tasks in cyber-physical systems. <strong>IET Cyber-Physical Systems: Theory and Applications</strong>, 2019.</li><li><span class="ref-n">[6]</span> <strong>M. A. Maruf</strong>, A. Azim. A software-based calibration approach to increase the robustness of embedded systems. <strong>International Journal of Embedded Systems</strong>, 2019.</li><li><span class="ref-n">[7]</span> <strong>M. A. Maruf</strong>, A. Azim. Software-based monitoring for calibration of measurement units in real-time systems. <strong>IEEE IECON</strong>, 2018.</li></ul>
 </section>
 
 <section class="area" id="ai-agents">
-  <div class="area__head"><img src="{{ base_path }}/images/icons/robot.svg" alt=""><div><h2>AI agents for autonomous cyber-physical systems</h2><p>Perceive, plan, check, act, on the vehicle itself</p></div></div>
+  <div class="area__head"><img src="{{ base_path }}/images/icons/robot.svg" alt=""><h2>AI agents for autonomous cyber-physical systems</h2></div>
   <figure class="figure-frame"><img src="{{ base_path }}/images/research/agents.svg" alt="An autonomous drone flying toward a tunnel, with a perceive, plan, check and act loop"></figure>
-  <p>AI agents can plan missions, call tools and recover from surprises, but a drone in a tunnel has no network, a small battery and a few milliseconds per decision. We study agents that run on board and whose every action passes a runtime safety check before it reaches the actuators.</p>
-  <div class="two-col">
-    <div>
-      <h4>What we study</h4>
-      <ul>
-        <li><strong>Onboard autonomy without connectivity:</strong> drones that explore pipes, tunnels and caves with no link to a base station, and return safely.</li>
-        <li><strong>Guarded agents:</strong> runtime monitors derived from requirements that accept, adjust or reject each proposed action.</li>
-        <li><strong>Agents for engineering work:</strong> LLM agents that write, test and explain embedded code, with verification gates on their output.</li>
-        <li><strong>Health monitoring:</strong> detecting faults in UAV sensors and actuators and switching to safe behaviour.</li>
-      </ul>
-    </div>
-    <div>
-      <h4>Related work</h4>
-      <ul class="pub-list">
-        <li>UAV autonomy and health monitoring <span class="status">active project</span></li>
-        <li>Agentic AI for embedded software testing <span class="status">Mitacs GRI 2027</span></li>
-        <li>Towards safe online machine learning model training and inference on edge networks. <em>IEEE ICMLA</em>, 2023.</li>
-        <li>Cognitive mobile computing for cyber-physical systems. Book chapter, <em>Springer</em>, 2022.</li>
-      </ul>
-    </div>
-  </div>
+<p>AI agents can plan a mission, call tools and recover from surprises, but a drone inside a pipe or tunnel has no network, a small battery and only milliseconds for each decision. We study agents that run on board and whose every action passes a runtime safety check before it reaches the motors.</p>
+<p><strong>Onboard autonomy.</strong> The current focus is GPS-denied inspection: a drone that explores an unknown underground space with no link to a base station, records what it finds and returns safely, using only the computer it carries. This builds on our work on safe online learning and inference at the edge [<a href="#ref-8">8</a>] and on cognitive computing for CPS [<a href="#ref-9">9</a>].</p>
+<p><strong>Guarded agents.</strong> Requirements are turned into runtime monitors that accept, adjust or reject each proposed action. The same idea applies to agents that write and test embedded code: their output is only accepted after it passes verification.</p>
+<p class="pub-label"><strong>Publications:</strong></p>
+<ul class="ref-list"><li><span class="ref-n">[8]</span> <strong>M. A. Maruf</strong>, A. Azim, N. Auluck, M. Sahi. Towards safe online machine learning model training and inference on edge networks. <strong>IEEE ICMLA</strong>, 2023.</li><li><span class="ref-n">[9]</span> A. Azim, <strong>M. A. Maruf</strong>. Cognitive mobile computing for cyber-physical systems (CPS). <strong>Towards a Wireless Connected World, Springer</strong>, 2022.</li></ul>
 </section>
 
 <section class="area" id="federated-learning">
-  <div class="area__head"><img src="{{ base_path }}/images/icons/brain.svg" alt=""><div><h2>Federated and distributed edge learning</h2><p>Training and inference across device, edge and cloud</p></div></div>
+  <div class="area__head"><img src="{{ base_path }}/images/icons/brain.svg" alt=""><h2>Federated and distributed edge learning</h2></div>
   <figure class="figure-frame"><img src="{{ base_path }}/images/research/federated.svg" alt="Vehicles, drones and IoT gateways training locally and sharing model updates with an aggregation server"></figure>
-  <p>Deep models are too large for one embedded device, and the data they need often cannot leave it. My published work splits training and inference across devices with pipeline model parallelism and model partitioning, and offloads tasks between edge and cloud based on measured delay. Federated learning extends this to fleets whose data must stay private.</p>
-  <div class="two-col">
-    <div>
-      <h4>What we study</h4>
-      <ul>
-        <li><strong>Pipeline model parallelism:</strong> training deep networks across several small processors.</li>
-        <li><strong>Model partitioning:</strong> choosing which layers run on the device and which on an edge node.</li>
-        <li><strong>Task offloading:</strong> data-driven placement of DNN and intrusion detection tasks across the edge-cloud continuum.</li>
-        <li><strong>Federated fleets:</strong> vehicles, drones and gateways that learn together while raw data stays local.</li>
-      </ul>
-    </div>
-    <div>
-      <h4>Related publications</h4>
-      <ul class="pub-list">
-        <li>Data driven deep neural network based task offloading on edge cloud continuum. <em>IEEE Trans. Network and Service Management</em>, 2025.</li>
-        <li>Optimizing DNN training with pipeline model parallelism for enhanced performance in embedded systems. <em>J. Parallel and Distributed Computing</em>, 2024.</li>
-        <li>Dynamic hierarchical intrusion detection task offloading in IoT edge networks. <em>Software: Practice and Experience</em>, 2024.</li>
-        <li>Optimizing DNNs model partitioning for enhanced performance on edge devices. <em>Canadian AI</em>, 2023.</li>
-        <li>A framework for partitioning support vector machine models on edge architectures. <em>IEEE SMARTCOMP</em>, 2021.</li>
-      </ul>
-    </div>
-  </div>
+<p>Deep models are often too large for one embedded device, and the data they learn from often cannot leave it. This research decides which part of a model runs where, and how training and inference stay fast and safe when resources and links change.</p>
+<p><strong>Parallel training and partitioning.</strong> We train deep networks across several small processors with pipeline model parallelism [<a href="#ref-11">11</a>] and split models between device and edge for faster inference [<a href="#ref-13">13</a>, <a href="#ref-14">14</a>].</p>
+<p><strong>Offloading across the continuum.</strong> Data-driven policies place DNN tasks [<a href="#ref-10">10</a>] and hierarchical intrusion detection tasks [<a href="#ref-12">12</a>] across device, edge and cloud. Federated learning extends this to fleets of vehicles, drones and gateways that learn together while raw data stays local.</p>
+<p class="pub-label"><strong>Publications:</strong></p>
+<ul class="ref-list"><li><span class="ref-n">[10]</span> M. Sahi, N. Auluck, A. Azim, P. Bhardwaj, <strong>M. A. Maruf</strong>. Data driven deep neural network based task offloading on edge cloud continuum. <strong>IEEE Transactions on Network and Service Management</strong>, 2025.</li><li><span class="ref-n">[11]</span> <strong>M. A. Maruf</strong>, A. Azim, N. Auluck, M. Sahi. Optimizing DNN training with pipeline model parallelism for enhanced performance in embedded systems. <strong>Journal of Parallel and Distributed Computing</strong>, 2024.</li><li><span class="ref-n">[12]</span> M. Sahi, N. Auluck, A. Azim, <strong>M. A. Maruf</strong>. Dynamic hierarchical intrusion detection task offloading in IoT edge networks. <strong>Software: Practice and Experience</strong>, 2024.</li><li><span class="ref-n">[13]</span> <strong>M. A. Maruf</strong>, A. Azim. Optimizing DNNs model partitioning for enhanced performance on edge devices. <strong>Canadian AI</strong>, 2023.</li><li><span class="ref-n">[14]</span> M. Sahi, <strong>M. A. Maruf</strong>, A. Azim, N. Auluck. A framework for partitioning support vector machine models on edge architectures. <strong>IEEE SMARTCOMP</strong>, 2021.</li></ul>
 </section>
 
 <section class="area" id="ota-updates">
-  <div class="area__head"><img src="{{ base_path }}/images/icons/satellite-antenna.svg" alt=""><div><h2>Over-the-air software updates</h2><p>Fog-assisted delivery for connected vehicles</p></div></div>
-  <figure class="figure-frame"><img src="{{ base_path }}/images/research/ota.svg" alt="Street map of downtown Brampton with three cell towers acting as fog nodes and cars receiving update chunks">
-    <figcaption>Illustrative map around Queen St and Main St in Brampton. Each tower is a fog node; cars fetch update chunks from the nearest one and hand over as they drive.</figcaption></figure>
-  <p>Vehicles receive safety fixes and new features over the air. Sending every update from the cloud is slow and wastes bandwidth, while keeping too many roadside fog nodes active wastes resources. We predict communication delay from traffic patterns and signal data, and use the prediction to decide how many fog nodes to activate and where.</p>
-  <div class="two-col">
-    <div>
-      <h4>What we study</h4>
-      <ul>
-        <li><strong>Fog node allocation:</strong> sizing the active node pool from regional traffic patterns.</li>
-        <li><strong>Delay prediction:</strong> transfer learning across regions and networks (WiFi and 5G).</li>
-        <li><strong>Handover-aware delivery:</strong> splitting updates into chunks that survive moving between nodes.</li>
-        <li><strong>Safe installation:</strong> A/B partitions and rollback on the vehicle ECU.</li>
-      </ul>
-      <p style="font-size:.85em">In the TSC study, the approach increased reserve fog resources by 26.57% on average and reduced OTA update time by 5.34%.</p>
-    </div>
-    <div>
-      <h4>Related publications</h4>
-      <ul class="pub-list">
-        <li>Faster fog computing based over-the-air vehicular updates: a transfer learning approach. <em>IEEE Trans. Services Computing</em>, 2021. <a href="https://github.com/mdalmaruf/OTA-Update">Code</a></li>
-        <li>Resource efficient allocation of fog nodes for faster vehicular OTA updates. <em>IEEE ISNCC</em>, 2020.</li>
-        <li>Faster OTA updates in smart vehicles using fog computing. <em>IEEE/ACM UCC</em>, 2019.</li>
-      </ul>
-    </div>
-  </div>
+  <div class="area__head"><img src="{{ base_path }}/images/icons/satellite-antenna.svg" alt=""><h2>Over-the-air software updates</h2></div>
+  <figure class="figure-frame"><img src="{{ base_path }}/images/research/ota.svg" alt="Street map of downtown Brampton with three cell towers acting as fog nodes and cars receiving update chunks"><figcaption>Illustrative map around Queen St and Main St in Brampton. Each tower is a fog node; cars fetch update chunks from the nearest one and hand over as they drive.</figcaption></figure>
+<p>Vehicles now receive safety fixes and new features over the air. Sending every update from the cloud is slow, while keeping many roadside fog nodes switched on wastes resources. We predict communication delay from traffic patterns and signal data, and use the prediction to decide how many fog nodes to activate and where.</p>
+<p><strong>Fog-assisted delivery.</strong> Early work showed that fog computing shortens update time for smart vehicles [<a href="#ref-17">17</a>] and that fog nodes can be allocated efficiently from regional traffic [<a href="#ref-16">16</a>]. Using transfer learning to predict delay across regions and networks, our approach increased reserve fog resources by 26.57% on average and reduced OTA update time by 5.34% [<a href="#ref-15">15</a>].</p>
+<p class="pub-label"><strong>Publications:</strong></p>
+<ul class="ref-list"><li><span class="ref-n">[15]</span> <strong>M. A. Maruf</strong>, A. Singh, A. Azim, N. Auluck. Faster fog computing based over-the-air vehicular updates: a transfer learning approach. <strong>IEEE Transactions on Services Computing</strong>, 2021.</li><li><span class="ref-n">[16]</span> <strong>M. A. Maruf</strong>, A. Singh, A. Azim, N. Auluck. Resource efficient allocation of fog nodes for faster vehicular OTA updates. <strong>IEEE ISNCC</strong>, 2020.</li><li><span class="ref-n">[17]</span> K. Fizza, N. Auluck, A. Azim, <strong>M. A. Maruf</strong>, A. Singh. Faster OTA updates in smart vehicles using fog computing. <strong>IEEE/ACM UCC</strong>, 2019.</li></ul>
 </section>
 
 <section class="area" id="software-vulnerabilities">
-  <div class="area__head"><img src="{{ base_path }}/images/icons/shield.svg" alt=""><div><h2>Software vulnerabilities in cyber-physical systems</h2><p>Exploitability in CI/CD, anomaly detection and recovery</p></div></div>
+  <div class="area__head"><img src="{{ base_path }}/images/icons/shield.svg" alt=""><h2>Software vulnerabilities in cyber-physical systems</h2></div>
   <figure class="figure-frame"><img src="{{ base_path }}/images/research/vulnerability.svg" alt="A CI/CD pipeline that scores findings by exploitability, and a deployed vehicle that detects CAN bus anomalies and recovers"></figure>
-  <p>Static analysis tools report hundreds of findings on embedded code, and teams cannot fix all of them before a release. On a cyber-physical system, what matters is whether a finding can be reached and whether it can push the system past a timing, memory or safety limit. We rank findings with those constraints in mind, and pair the ranking with run-time detection and recovery on the deployed system.</p>
-  <div class="two-col">
-    <div>
-      <h4>What we study</h4>
-      <ul>
-        <li><strong>Constraint-aware exploitability:</strong> scoring findings against the physical and timing limits of the target.</li>
-        <li><strong>Anomaly detection:</strong> learning normal CAN bus and network behaviour and flagging deviations.</li>
-        <li><strong>Recovery:</strong> safe mode, restart and rollback that keep the system in a safe state.</li>
-        <li><strong>AI-assisted triage:</strong> LLM support for analysts, with checks on its answers.</li>
-      </ul>
-    </div>
-    <div>
-      <h4>Related publications</h4>
-      <ul class="pub-list">
-        <li>Constraint-aware exploitability analysis and anomaly recovery for CPS CI/CD pipelines. <em>IEEE ICMLA</em>, 2026.</li>
-        <li>Anomaly detection and functional testing for automotive CAN communication. <em>IEEE SysCon</em>, 2024.</li>
-        <li>Dynamic hierarchical intrusion detection task offloading in IoT edge networks. <em>Software: Practice and Experience</em>, 2024.</li>
-      </ul>
-    </div>
-  </div>
+<p>Static analysis tools report many findings on embedded code, and a team cannot fix all of them before a release. On a cyber-physical system the useful question is whether a finding can be reached and whether it can push the system past a timing, memory or safety limit.</p>
+<p><strong>Constraint-aware exploitability.</strong> ConstraintGuard scores findings against the physical and timing constraints of the target, uses the score as a release gate, and pairs it with anomaly detection and recovery on the deployed system [<a href="#ref-18">18</a>].</p>
+<p><strong>Detection on vehicle networks.</strong> We learn normal behaviour on automotive CAN communication and flag deviations [<a href="#ref-19">19</a>], and place intrusion detection tasks across IoT edge networks [<a href="#ref-12">12</a>].</p>
+<p class="pub-label"><strong>Publications:</strong></p>
+<ul class="ref-list"><li><span class="ref-n">[18]</span> G. Camargo, <strong>M. A. Maruf</strong>. Constraint-aware exploitability analysis and anomaly recovery for CPS CI/CD pipelines. <strong>IEEE ICMLA</strong>, 2026.</li><li><span class="ref-n">[19]</span> <strong>M. A. Maruf</strong>, A. Azim. Anomaly detection and functional testing for automotive CAN communication. <strong>IEEE SysCon</strong>, 2024.</li><li><span class="ref-n">[12]</span> M. Sahi, N. Auluck, A. Azim, <strong>M. A. Maruf</strong>. Dynamic hierarchical intrusion detection task offloading in IoT edge networks. <strong>Software: Practice and Experience</strong>, 2024.</li></ul>
 </section>
 
 <section class="area" id="testing-automation">
-  <div class="area__head"><img src="{{ base_path }}/images/icons/test-tube.svg" alt=""><div><h2>Software testing and automation</h2><p>From unit tests to hardware in the loop, on every change</p></div></div>
-  <figure class="figure-frame"><img src="{{ base_path }}/images/research/testing.svg" alt="A laptop test runner connected to a target board and a plant simulator, with a CI pipeline of passing checks"></figure>
-  <p>Embedded teams often test late and by hand because the real hardware is scarce. ESOps brings agile practice to embedded development: every commit is built, unit tested, run against a simulated plant, and finally exercised on the target board in a hardware-in-the-loop rig. The same ideas shape my teaching, where students grow the SkyDrop simulator with tests and CI from the first weeks.</p>
-  <div class="two-col">
-    <div>
-      <h4>What we study</h4>
-      <ul>
-        <li><strong>Embedded DevOps:</strong> CI/CD pipelines that include SIL and HIL stages.</li>
-        <li><strong>Functional testing of vehicle networks:</strong> CAN test generation and checking.</li>
-        <li><strong>AI-assisted testing:</strong> agents that propose tests and seeded-fault benchmarks to measure them.</li>
-        <li><strong>Teaching testing:</strong> open labs on unit testing, coverage and GitHub Actions.</li>
-      </ul>
-    </div>
-    <div>
-      <h4>Related work</h4>
-      <ul class="pub-list">
-        <li>ESOps: an agile pipeline for next-generation embedded systems development. <em>ACM SIGBED EMSOFT</em>, 2024.</li>
-        <li>Anomaly detection and functional testing for automotive CAN communication. <em>IEEE SysCon</em>, 2024.</li>
-        <li>Software-based monitoring for calibration of measurement units in real-time systems. <em>IEEE IECON</em>, 2018.</li>
-        <li><a href="https://github.com/mdalmaruf/skydrop-testing-ci">SkyDrop testing and CI tutorial</a> and <a href="https://github.com/mdalmaruf/unit-testing-demo">unit testing demo</a> (open course material)</li>
-      </ul>
-    </div>
-  </div>
+  <div class="area__head"><img src="{{ base_path }}/images/icons/test-tube.svg" alt=""><h2>Software testing and automation</h2></div>
+  <figure class="figure-frame"><img src="{{ base_path }}/images/research/testing.svg" alt="An instrument rack wired to an ECU, a CAN interface and a test workstation, with a CI pipeline of passing checks"></figure>
+<p>Embedded teams often test late and by hand because the real hardware is scarce. ESOps brings agile practice to embedded development: every commit is built, unit tested, run against a simulated plant, and finally exercised on the target board in a hardware-in-the-loop rig [<a href="#ref-20">20</a>].</p>
+<p><strong>Functional testing of vehicle networks.</strong> We generate and check functional tests for automotive CAN communication alongside anomaly detection [<a href="#ref-19">19</a>].</p>
+<p><strong>Testing in teaching.</strong> The same practice shapes my courses: students grow the SkyDrop simulator with unit tests, coverage and GitHub Actions from the first weeks, using open material such as the <a href="https://github.com/mdalmaruf/skydrop-testing-ci">SkyDrop testing and CI tutorial</a>.</p>
+<p class="pub-label"><strong>Publications:</strong></p>
+<ul class="ref-list"><li><span class="ref-n">[20]</span> <strong>M. A. Maruf</strong>, A. Azim. ESOps: an agile pipeline for next-generation embedded systems development. <strong>ACM SIGBED EMSOFT</strong>, 2024.</li><li><span class="ref-n">[19]</span> <strong>M. A. Maruf</strong>, A. Azim. Anomaly detection and functional testing for automotive CAN communication. <strong>IEEE SysCon</strong>, 2024.</li></ul>
 </section>
 
-<div class="callout">
-  <img src="{{ base_path }}/images/icons/handshake.svg" alt="">
-  <div>
-    <p><strong>Collaborate.</strong> I welcome industry and academic partners with a real embedded, automotive, UAV or energy problem, including Mitacs projects. Student opportunities are listed on the <a href="https://nestresearchlab.ca/">NEST Research Lab</a> website.</p>
-  </div>
-</div>
+<h2 class="plain-h2" id="references">References</h2>
+<ol class="ref-list ref-list--all"><li id="ref-1"><span class="ref-n">[1]</span> <strong>M. A. Maruf</strong>, A. Azim, N. Auluck, M. Sahi. FeaMod: enhancing modularity, adaptability and code reuse in embedded software development. <strong>IEEE IRI</strong>, 2024.</li><li id="ref-2"><span class="ref-n">[2]</span> <strong>M. A. Maruf</strong>, A. Azim. Automated features and requirements identification for improving CPS software reuse using topic modeling. <strong>ACM/IEEE ICCPS</strong>, 2023.</li><li id="ref-3"><span class="ref-n">[3]</span> <strong>M. A. Maruf</strong>, A. Azim, O. Alam. Facilitating reuse of functions in embedded software. <strong>IEEE Access</strong>, 2022.</li><li id="ref-4"><span class="ref-n">[4]</span> <strong>M. A. Maruf</strong>, A. Azim. Requirements-preserving design automation for multiprocessor embedded system applications. <strong>Journal of Ambient Intelligence and Humanized Computing</strong>, 2020.</li><li id="ref-5"><span class="ref-n">[5]</span> <strong>M. A. Maruf</strong>, A. Azim. Extending resources for avoiding overloads of mixed-criticality tasks in cyber-physical systems. <strong>IET Cyber-Physical Systems: Theory and Applications</strong>, 2019.</li><li id="ref-6"><span class="ref-n">[6]</span> <strong>M. A. Maruf</strong>, A. Azim. A software-based calibration approach to increase the robustness of embedded systems. <strong>International Journal of Embedded Systems</strong>, 2019.</li><li id="ref-7"><span class="ref-n">[7]</span> <strong>M. A. Maruf</strong>, A. Azim. Software-based monitoring for calibration of measurement units in real-time systems. <strong>IEEE IECON</strong>, 2018.</li><li id="ref-8"><span class="ref-n">[8]</span> <strong>M. A. Maruf</strong>, A. Azim, N. Auluck, M. Sahi. Towards safe online machine learning model training and inference on edge networks. <strong>IEEE ICMLA</strong>, 2023.</li><li id="ref-9"><span class="ref-n">[9]</span> A. Azim, <strong>M. A. Maruf</strong>. Cognitive mobile computing for cyber-physical systems (CPS). <strong>Towards a Wireless Connected World, Springer</strong>, 2022.</li><li id="ref-10"><span class="ref-n">[10]</span> M. Sahi, N. Auluck, A. Azim, P. Bhardwaj, <strong>M. A. Maruf</strong>. Data driven deep neural network based task offloading on edge cloud continuum. <strong>IEEE Transactions on Network and Service Management</strong>, 2025.</li><li id="ref-11"><span class="ref-n">[11]</span> <strong>M. A. Maruf</strong>, A. Azim, N. Auluck, M. Sahi. Optimizing DNN training with pipeline model parallelism for enhanced performance in embedded systems. <strong>Journal of Parallel and Distributed Computing</strong>, 2024.</li><li id="ref-12"><span class="ref-n">[12]</span> M. Sahi, N. Auluck, A. Azim, <strong>M. A. Maruf</strong>. Dynamic hierarchical intrusion detection task offloading in IoT edge networks. <strong>Software: Practice and Experience</strong>, 2024.</li><li id="ref-13"><span class="ref-n">[13]</span> <strong>M. A. Maruf</strong>, A. Azim. Optimizing DNNs model partitioning for enhanced performance on edge devices. <strong>Canadian AI</strong>, 2023.</li><li id="ref-14"><span class="ref-n">[14]</span> M. Sahi, <strong>M. A. Maruf</strong>, A. Azim, N. Auluck. A framework for partitioning support vector machine models on edge architectures. <strong>IEEE SMARTCOMP</strong>, 2021.</li><li id="ref-15"><span class="ref-n">[15]</span> <strong>M. A. Maruf</strong>, A. Singh, A. Azim, N. Auluck. Faster fog computing based over-the-air vehicular updates: a transfer learning approach. <strong>IEEE Transactions on Services Computing</strong>, 2021.</li><li id="ref-16"><span class="ref-n">[16]</span> <strong>M. A. Maruf</strong>, A. Singh, A. Azim, N. Auluck. Resource efficient allocation of fog nodes for faster vehicular OTA updates. <strong>IEEE ISNCC</strong>, 2020.</li><li id="ref-17"><span class="ref-n">[17]</span> K. Fizza, N. Auluck, A. Azim, <strong>M. A. Maruf</strong>, A. Singh. Faster OTA updates in smart vehicles using fog computing. <strong>IEEE/ACM UCC</strong>, 2019.</li><li id="ref-18"><span class="ref-n">[18]</span> G. Camargo, <strong>M. A. Maruf</strong>. Constraint-aware exploitability analysis and anomaly recovery for CPS CI/CD pipelines. <strong>IEEE ICMLA</strong>, 2026.</li><li id="ref-19"><span class="ref-n">[19]</span> <strong>M. A. Maruf</strong>, A. Azim. Anomaly detection and functional testing for automotive CAN communication. <strong>IEEE SysCon</strong>, 2024.</li><li id="ref-20"><span class="ref-n">[20]</span> <strong>M. A. Maruf</strong>, A. Azim. ESOps: an agile pipeline for next-generation embedded systems development. <strong>ACM SIGBED EMSOFT</strong>, 2024.</li></ol>

@@ -255,3 +255,15 @@ a.card:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(15, 23,
   .card-grid { grid-template-columns: 1fr; }
   .tbl { display: block; overflow-x: auto; }
 }
+
+/* Research page, narrative style with numbered references */
+.hero-statement { margin: .2em 0 .6em; color: $pf-ink; font-size: 1.15em; font-weight: 600; line-height: 1.45; }
+.plain-h2 { margin: 1.6em 0 .6em; font-size: 1.3em; }
+.area p { font-size: .95em; line-height: 1.7; }
+.area p a[href^="#ref-"] { text-decoration: none; }
+.pub-label { margin: 1em 0 .3em; font-size: .9em !important; }
+.ref-list { margin: 0 0 1em; padding: 0; list-style: none; font-size: .8em; line-height: 1.5; }
+.ref-list li { margin: 0 0 .45em; padding-left: 2.6em; text-indent: -2.6em; }
+.ref-n { display: inline-block; width: 2.4em; text-indent: 0; color: $pf-muted; font-weight: 600; }
+.ref-list--all { border-top: 1px solid $pf-line; padding-top: .8em; }
+.ref-list li:target { background: #fffaf2; }

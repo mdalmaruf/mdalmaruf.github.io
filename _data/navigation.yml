@@ -27,5 +27,6 @@ main:
   - title: "Education"
     url: /education/
 
-  - title: "Experience"
-    url: /experience/
+  # Hidden for now. Remove the # on the next two lines to show it again.
+  # - title: "Experience"
+  #   url: /experience/
