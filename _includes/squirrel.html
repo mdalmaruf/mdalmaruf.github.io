@@ -80,7 +80,7 @@
     function () { showProp('laptop', 'in-hand'); anim('do-shake', 1200); say(pick(['Fixing your bug... I added three more.', 'git commit -m "fixed stuff"', 'Asking an AI how to be a squirrel...'])); setTimeout(hideProp, 2600); },
     function () { showProp('light-bulb', 'above'); anim('do-jump', 600); say(pick(['New paper idea: nuts as a service!', 'Eureka! Bury nuts in the cloud.'])); setTimeout(hideProp, 2400); },
     function () { showProp('popcorn', 'in-hand'); say(pick(['Popcorn ready for the demo!', 'Waiting for Reviewer 2 like...'])); setTimeout(hideProp, 2600); },
-    function () { showProp('red-heart', 'above'); anim('do-jump', 600); say(pick(['You click, I come. Best friends!', 'Thanks for visiting!'])); setTimeout(hideProp, 2000); },
+    function () { showProp('red-heart', 'above'); anim('do-jump', 600); say(pick(['Nice to meet you!', 'Thanks for visiting!'])); setTimeout(hideProp, 2000); },
     function () { showProp('balloon', 'above'); anim('do-jump', 600); say(pick(['Party in the lab!', 'Paper accepted! Probably.'])); setTimeout(hideProp, 2400); }
   ];
   var order = []; function nextAct() { if (!order.length) order = ACTS.slice().sort(function () { return Math.random() - .5; }); return order.pop(); }
