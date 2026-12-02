@@ -16,11 +16,16 @@ title: "Curriculum Vitae"
 permalink: /cv/
 --- -->
 
+## Employment
+
+- **Algoma University, Assistant Professor (Tenure-Track), Computer Science and Mathematics [May 2025 to present]**
+  - Brampton campus. Leads the [NEST Research Lab](https://nestresearchlab.ca/)
+  - Courses: Neural Networks and Deep Learning (COSC 5437), Database Management Systems (COSC 5606), Data Structures I and II (COSC 2006, COSC 2007), Software Engineering (COSC 3506), Software Engineering Project Management (ITEC 3706). See [Teaching](/teaching/).
+
 ## Education
 
 - **Ph.D., Electrical and Computer Engineering [2019 - 2023]**
   - Ontario Tech University, Canada
-  - Supervisor: Dr. Akramul Azim
   - Dissertation: Design and Development of Reusable Feature-based Next-Generation Embedded Software
   - Research Area: Embedded Software, Fog/Edge Distributed Computing, Machine Learning
 
@@ -33,12 +38,6 @@ permalink: /cv/
 - **B.Sc., Computer Science and Engineering [2009 - 2013]**
   - Islamic University of Technology (IUT), Bangladesh
   - Research Area: Cloud Computing
-
-## Employment
-
-- **Algoma University, Assistant Professor (Tenure-Track), Computer Science and Mathematics [May 2025 to present]**
-  - Brampton campus. Leads the [NEST Research Lab](https://nestresearchlab.ca/)
-  - Courses: Neural Networks and Deep Learning (COSC 5437), Database Management Systems (COSC 5606), Data Structures I and II (COSC 2006, COSC 2007), Software Engineering (COSC 3506), Software Engineering Project Management (ITEC 3706). See [Teaching](/teaching/).
 
 {% comment %}
 The sections below are hidden to keep the CV short.

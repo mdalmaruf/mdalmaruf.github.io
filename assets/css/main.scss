@@ -405,3 +405,5 @@ a.card:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(15, 23,
 .sq-story__x { width: 28px; height: 28px; padding: 0; border: 0; background: none; color: #5b6775; font-size: 20px; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .sq-story *, .sq__story-btn { animation: none !important; } }
 @media print { .sq-story { display: none; } }
+
+.author__tagline { margin: .35em 0 0; color: #b45309; font-size: .78em; font-style: italic; font-weight: 600; }

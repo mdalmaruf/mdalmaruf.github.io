@@ -82,9 +82,10 @@ analytics:
 author:
   name             : "Md Al Maruf"
   avatar           : "profile.png"
-  bio              : "Assistant Professor of Computer Science and Mathematics at Algoma University."
-  location         : "Ontario, Canada"
-  employer         : "Algoma University"
+  bio              : "Assistant Professor, Algoma University, ON"
+  tagline          : "Get Busy Living or Get Busy Dying!"
+  location         : # "Ontario, Canada" (now part of the bio)
+  employer         : # "Algoma University" (now part of the bio)
   pubmed           : #
   googlescholar    : "https://scholar.google.com/citations?user=RbU1B7QAAAAJ&hl=en"
   email            : #
