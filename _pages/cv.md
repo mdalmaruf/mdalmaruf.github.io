@@ -19,7 +19,6 @@ permalink: /cv/
 ## Employment
 
 - **Algoma University, Assistant Professor (Tenure-Track), Computer Science and Mathematics [May 2025 to present]**
-  - Brampton campus. Leads the [NEST Research Lab](https://nestresearchlab.ca/)
   - Courses: Neural Networks and Deep Learning (COSC 5437), Database Management Systems (COSC 5606), Data Structures I and II (COSC 2006, COSC 2007), Software Engineering (COSC 3506), Software Engineering Project Management (ITEC 3706). See [Teaching](/teaching/).
 
 ## Education
@@ -32,7 +31,7 @@ permalink: /cv/
 
 - **MASc., Electrical and Computer Engineering [2017 - 2019]**
   - Ontario Tech University, Canada
-  - Thesis: Design automation & QoS requirements preservation for multiprocessor embedded systems [link](https://ir.library.ontariotechu.ca/handle/10155/1064)
+  - Thesis: Design automation & QoS requirements preservation for multiprocessor embedded systems
   - Research Area: Task Scheduling, Parallel Computing and Embedded Systems
 
 - **B.Sc., Computer Science and Engineering [2009 - 2013]**
