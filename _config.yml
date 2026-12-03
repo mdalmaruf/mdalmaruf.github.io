@@ -10,7 +10,7 @@ locale                   : "en-US"
 title                    : Md Al Maruf
 title_separator          : "-"
 name                     : Md Al Maruf
-description              : &description "Md Al Maruf - Assistant Professor at Algoma University working in embedded systems, edge AI, and cyber-physical systems."
+description              : &description "Md Al Maruf is an Assistant Professor at Algoma University. His research focuses on embedded intelligent software systems for vehicles, drones and IoT devices."
 url                      : https://mdalmaruf.github.io # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "mdalmaruf/mdalmaruf.github.io"
